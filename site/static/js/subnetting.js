@@ -76,15 +76,15 @@
         const isNetwork = bitIndex < cidr;
         cell.textContent = bin[bitIndex];
         cell.className = isNetwork
-          ? "inline-flex items-center justify-center h-8 rounded-md text-xs font-mono font-semibold bg-[#234237] text-white"
-          : "inline-flex items-center justify-center h-8 rounded-md text-xs font-mono bg-[#EFEFEA] text-[#66665F] border border-[#DFDFDA]";
+          ? "inline-flex items-center justify-center h-8 rounded-md text-xs font-mono font-semibold bg-arno-forest text-white"
+          : "inline-flex items-center justify-center h-8 rounded-md text-xs font-mono bg-arno-subtle text-arno-muted border border-arno-line";
         bitsRow.appendChild(cell);
       }
 
       const octetCaption = document.createElement("span");
       const octetVal = (ipNum >>> ((3 - octet) * 8)) & 255;
       octetCaption.textContent = "Oktet " + (octet + 1) + ": " + octetVal;
-      octetCaption.className = "text-[11px] font-mono text-[#66665F]";
+      octetCaption.className = "text-[11px] font-mono text-arno-muted";
 
       octetWrap.appendChild(bitsRow);
       octetWrap.appendChild(octetCaption);
@@ -109,7 +109,7 @@
 
     if (netA === netB) {
       hostResult.textContent = "Satu Subnet (Terhubung Langsung)";
-      hostResult.className = "text-sm font-semibold text-[#234237]";
+      hostResult.className = "text-sm font-semibold text-arno-forest";
       hostResultDesc.textContent =
         "Keduanya berada di Network " + intToIPv4(netA) + "/" + cidr + " dan dapat berkomunikasi langsung tanpa router.";
     } else {
@@ -128,10 +128,10 @@
       const val = Number(btn.getAttribute("data-cidr-preset"));
       if (val === cidr) {
         btn.className =
-          "px-3 py-1.5 rounded-full text-xs font-mono font-semibold bg-[#161614] text-white border border-[#161614] transition-colors";
+          "px-3 py-1.5 rounded-full text-xs font-mono font-semibold bg-arno-forest text-white border border-arno-forest transition-colors";
       } else {
         btn.className =
-          "px-3 py-1.5 rounded-full text-xs font-mono text-[#66665F] bg-white border border-[#DFDFDA] hover:border-[#161614] hover:text-[#161614] transition-colors";
+          "px-3 py-1.5 rounded-full text-xs font-mono text-arno-muted bg-white border border-arno-line hover:border-arno-forest hover:text-arno-ink transition-colors";
       }
     });
 

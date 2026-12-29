@@ -29,11 +29,11 @@
     testButtons.forEach((btn) => {
       const active = btn.getAttribute("data-item") === selectedItem;
       btn.setAttribute("aria-pressed", active ? "true" : "false");
-      btn.classList.toggle("bg-[#161614]", active);
+      btn.classList.toggle("bg-arno-forest", active);
       btn.classList.toggle("text-white", active);
-      btn.classList.toggle("border-[#161614]", active);
+      btn.classList.toggle("border-arno-forest", active);
       btn.classList.toggle("bg-white", !active);
-      btn.classList.toggle("text-[#161614]", !active);
+      btn.classList.toggle("text-arno-ink", !active);
     });
   }
 

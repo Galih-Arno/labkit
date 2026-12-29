@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block title %}{{ page.title }} | {{ config.extra.brand_name }}{% endblock title %}
 {% block content %}
-<article class="w-full px-6 sm:px-10 lg:px-16 py-12 lg:py-16">
+<article class="w-full px-6 sm:px-10 lg:px-10 py-12 lg:py-16">
   <header class="max-w-5xl border-b border-lab-line pb-8 mb-10">
     <div class="flex flex-wrap items-center gap-3 text-[11px] font-mono uppercase tracking-[0.15em] text-lab-muted mb-4">
       <span>Simulator</span>
@@ -9,6 +9,10 @@
       <span>SMP / SMA / SMK</span>
       <span>&middot;</span>
       <span>Offline-Ready</span>
+      <button type="button" data-wide-toggle aria-pressed="false"
+        class="arno-tv-btn ml-auto inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-arno-line bg-arno-bg text-arno-ink hover:border-arno-forest hover:text-arno-forest font-mono text-xs font-semibold transition-colors cursor-pointer">
+        Mode TV PID / Lebar
+      </button>
     </div>
     <h1 class="text-3xl sm:text-5xl font-semibold tracking-tight text-lab-ink leading-tight mb-4">
       {{ page.title }}
@@ -30,10 +34,10 @@
         </div>
 
         <div class="flex flex-wrap gap-2">
-          <button id="preset-balanced" type="button" class="text-xs font-mono px-3 py-1.5 bg-[#F6F6F3] border border-lab-line hover:border-lab-ink transition-colors">
+          <button id="preset-balanced" type="button" class="text-xs font-mono px-3 py-1.5 bg-arno-bg border border-lab-line hover:border-lab-ink transition-colors">
             Preset: Data Seimbang (10 vs 10)
           </button>
-          <button id="preset-biased" type="button" class="text-xs font-mono px-3 py-1.5 bg-[#F6F6F3] border border-lab-line hover:border-lab-ink transition-colors">
+          <button id="preset-biased" type="button" class="text-xs font-mono px-3 py-1.5 bg-arno-bg border border-lab-line hover:border-lab-ink transition-colors">
             Preset: Data Bias (18 vs 2)
           </button>
         </div>
@@ -62,7 +66,7 @@
             <span>Total: <strong id="total-samples" class="text-lab-ink">20</strong> sampel</span>
             <span>Merah: <strong id="pct-b" class="text-lab-ink">50%</strong></span>
           </div>
-          <div class="w-full h-4 flex overflow-hidden border border-lab-line bg-[#F6F6F3]">
+          <div class="w-full h-4 flex overflow-hidden border border-lab-line bg-arno-bg">
             <div id="bar-a" class="h-full bg-blue-700 transition-all" style="width: 50%"></div>
             <div id="bar-b" class="h-full bg-red-700 transition-all" style="width: 50%"></div>
           </div>
@@ -97,7 +101,7 @@
           </div>
         </div>
 
-        <div class="bg-[#F6F6F3] border border-lab-line p-4">
+        <div class="bg-arno-bg border border-lab-line p-4">
           <p class="text-[11px] font-mono uppercase tracking-[0.15em] text-lab-muted mb-1">Penjelasan Otomatis</p>
           <p id="pred-reason" class="text-sm text-lab-ink leading-relaxed"></p>
         </div>

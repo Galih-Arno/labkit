@@ -313,9 +313,9 @@ FILE: docs/06-roadmap.md
 - [x] Fix subpath get_url() untuk url_lampiran, registrasi sw.js, halaman /tersimpan/, & fix bug subnet /28
 - [x] Hapus sementara halaman menggantung lab-troubleshooting-jaringan-dasar
 - [x] Arsipkan dokumen usang ke docs/legacy/ & terbitkan master blueprint + arsitektur YouTube
-- [ ] Aktifkan RSS Feed bawaan Zola (/rss.xml)
-- [ ] Implementasikan filter #topik nyata di beranda (#tv-pid, #regulasi, #literasi-ai, #kelas, #linux, #jaringan)
-- [ ] Tambahkan Mode Lebar / TV PID (data-wide-mode, target sentuh >= 44px-48px) pada halaman /simulator/
+- [x] Aktifkan RSS Feed bawaan Zola (/rss.xml)
+- [x] Implementasikan filter #topik nyata di beranda (#tv-pid, #regulasi, #literasi-ai, #kelas, #linux, #jaringan)
+- [x] Tambahkan Mode Lebar / TV PID (data-wide-toggle, target sentuh >= 44px) pada halaman /simulator/
 
 ## Tahap 2 - Validasi & Pembaruan Alat Guru (1 per 1)
 - [ ] Evaluasi akhir 3 halaman prompt-only lama (rpp-kka, lkpd-pbl, layout-rpp): tandai arsip/opsional atau pensiunkan
@@ -588,4 +588,5 @@ Dokumen ini mencatat setiap tonggak selesai, hasil audit, dan langkah berikutnya
 - [x] Ditambahkan `docs/00-master-blueprint-arnoloka.md` (hasil riset data 2025-2026, saringan Tes Pengganti AI & TV PID, arsitektur flywheel, 6 celah lapangan, benchmark YouTube).
 - [x] Ditambahkan `docs/11-youtube-content-architecture.md` (jembatan Linux -> Edukasi, 4 pilar konten, anatomi 5-8 menit, 12 episode perdana).
 - [x] Diperbarui `docs/02-content-schema.md`, `docs/06-roadmap.md`, `docs/09-sitemap-and-routing.md`, dan `AGENTS.md` bagian 10.
+- [x] Tahap 1 selesai: RSS Feed `/rss.xml`, filter `#topik` nyata (`?topik=` + chip bar di beranda), dan Mode Lebar / TV PID di ketiga template simulator.
 

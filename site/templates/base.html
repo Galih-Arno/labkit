@@ -9,6 +9,7 @@
   <link rel="manifest" href="{{ get_url(path='manifest.json') }}">
   <meta name="theme-color" content="#1C4E29">
   <link rel="stylesheet" href="{{ get_url(path='css/output.css') }}">
+  <link rel="alternate" type="application/rss+xml" title="{{ config.title }} RSS" href="{{ get_url(path='rss.xml') }}">
   <!-- arnoloka official mini site | rak alat: labkit | zero-npm static build -->
 </head>
 <body class="bg-arno-bg text-arno-ink font-sans antialiased min-h-screen" data-sw-url="{{ get_url(path='sw.js') }}">
@@ -24,7 +25,7 @@
     </a>
   </header>
 
-  <div class="w-full max-w-[1320px] mx-auto flex min-h-screen">
+  <div id="arno-main-container" class="w-full max-w-[1320px] mx-auto flex min-h-screen">
     <!-- Sidebar Kiri (Rel ikon di md, penuh di xl) -->
     <aside class="hidden md:flex flex-col justify-between sticky top-0 h-screen md:w-[76px] xl:w-[240px] shrink-0 px-3 xl:px-5 py-6">
       <div class="space-y-6">
@@ -80,10 +81,12 @@
         <div class="hidden xl:block pt-4 border-t border-arno-line">
           <p class="px-3 text-[11px] font-mono uppercase tracking-wider text-arno-muted mb-2">Topik</p>
           <div class="space-y-1 text-sm text-arno-muted">
-            <a href="{{ get_url(path='@/simulator/_index.md') }}" class="block px-3 py-1.5 rounded-lg hover:bg-arno-subtle hover:text-arno-ink">#jaringan</a>
-            <a href="{{ get_url(path='@/guru/_index.md') }}" class="block px-3 py-1.5 rounded-lg hover:bg-arno-subtle hover:text-arno-ink">#ngajar</a>
-            <a href="{{ get_url(path='@/guru/_index.md') }}" class="block px-3 py-1.5 rounded-lg hover:bg-arno-subtle hover:text-arno-ink">#kka</a>
-            <a href="{{ get_url(path='@/file-lab/_index.md') }}" class="block px-3 py-1.5 rounded-lg hover:bg-arno-subtle hover:text-arno-ink">#linux</a>
+            <a href="{{ get_url(path='@/_index.md') }}?topik=tv-pid" class="block px-3 py-1.5 rounded-lg hover:bg-arno-subtle hover:text-arno-ink">#tv-pid</a>
+            <a href="{{ get_url(path='@/_index.md') }}?topik=regulasi" class="block px-3 py-1.5 rounded-lg hover:bg-arno-subtle hover:text-arno-ink">#regulasi</a>
+            <a href="{{ get_url(path='@/_index.md') }}?topik=literasi-ai" class="block px-3 py-1.5 rounded-lg hover:bg-arno-subtle hover:text-arno-ink">#literasi-ai</a>
+            <a href="{{ get_url(path='@/_index.md') }}?topik=kelas" class="block px-3 py-1.5 rounded-lg hover:bg-arno-subtle hover:text-arno-ink">#kelas</a>
+            <a href="{{ get_url(path='@/_index.md') }}?topik=linux" class="block px-3 py-1.5 rounded-lg hover:bg-arno-subtle hover:text-arno-ink">#linux</a>
+            <a href="{{ get_url(path='@/_index.md') }}?topik=jaringan" class="block px-3 py-1.5 rounded-lg hover:bg-arno-subtle hover:text-arno-ink">#jaringan</a>
           </div>
         </div>
       </div>
@@ -105,7 +108,7 @@
     </main>
 
     <!-- Panel Kanan (Desktop lg+) -->
-    <aside class="hidden lg:flex flex-col sticky top-0 h-screen w-[280px] xl:w-[310px] shrink-0 px-4 xl:px-5 py-6 space-y-5">
+    <aside id="arno-right-panel" class="hidden lg:flex flex-col sticky top-0 h-screen w-[280px] xl:w-[310px] shrink-0 px-4 xl:px-5 py-6 space-y-5">
       <div class="relative">
         <svg class="w-4 h-4 text-arno-muted absolute left-3.5 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         <input id="arno-quick-search" type="search" placeholder="Cari utas atau alat..." aria-label="Cari utas atau alat"
@@ -149,6 +152,7 @@
           <a href="{{ config.extra.youtube_channel }}" target="_blank" rel="noopener noreferrer" class="underline hover:text-arno-forest">YouTube</a>
           {% endif %}
           <a href="{{ get_url(path='@/tentang.md') }}" class="underline hover:text-arno-forest">Tentang</a>
+          <a href="{{ get_url(path='rss.xml') }}" class="underline hover:text-arno-forest">RSS</a>
         </div>
       </footer>
     </aside>

@@ -5,9 +5,9 @@
 - [x] Fix subpath get_url() untuk url_lampiran, registrasi sw.js, halaman /tersimpan/, & fix bug subnet /28
 - [x] Hapus sementara halaman menggantung lab-troubleshooting-jaringan-dasar
 - [x] Arsipkan dokumen usang ke docs/legacy/ & terbitkan master blueprint + arsitektur YouTube
-- [ ] Aktifkan RSS Feed bawaan Zola (/rss.xml)
-- [ ] Implementasikan filter #topik nyata di beranda (#tv-pid, #regulasi, #literasi-ai, #kelas, #linux, #jaringan)
-- [ ] Tambahkan Mode Lebar / TV PID (data-wide-mode, target sentuh >= 44px-48px) pada halaman /simulator/
+- [x] Aktifkan RSS Feed bawaan Zola (/rss.xml)
+- [x] Implementasikan filter #topik nyata di beranda (#tv-pid, #regulasi, #literasi-ai, #kelas, #linux, #jaringan)
+- [x] Tambahkan Mode Lebar / TV PID (data-wide-toggle, target sentuh >= 44px) pada halaman /simulator/
 
 ## Tahap 2 - Validasi & Pembaruan Alat Guru (1 per 1)
 - [ ] Evaluasi akhir 3 halaman prompt-only lama (rpp-kka, lkpd-pbl, layout-rpp): tandai arsip/opsional atau pensiunkan

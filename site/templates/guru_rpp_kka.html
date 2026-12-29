@@ -51,15 +51,15 @@
         <span class="block text-xs text-lab-muted mb-2">Mode Sarana Kelas</span>
         <div class="flex flex-wrap gap-3 text-sm">
           <label class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-lab-line bg-lab-bg cursor-pointer">
-            <input type="radio" name="rpp-mode" value="plugged" checked class="accent-[#234237]">
+            <input type="radio" name="rpp-mode" value="plugged" checked class="accent-arno-forest">
             <span>Plugged (Ada Komputer)</span>
           </label>
           <label class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-lab-line bg-lab-bg cursor-pointer">
-            <input type="radio" name="rpp-mode" value="unplugged" class="accent-[#234237]">
+            <input type="radio" name="rpp-mode" value="unplugged" class="accent-arno-forest">
             <span>Unplugged (Tanpa Komputer)</span>
           </label>
           <label class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-lab-line bg-lab-bg cursor-pointer">
-            <input type="radio" name="rpp-mode" value="keduanya" class="accent-[#234237]">
+            <input type="radio" name="rpp-mode" value="keduanya" class="accent-arno-forest">
             <span>Keduanya (Mode Ganda)</span>
           </label>
         </div>
@@ -123,7 +123,35 @@
       </div>
     </section>
 
-    {% include "shortcodes/sawer.html" %}
+    <section class="mt-10 pt-8 border-t border-arno-line space-y-5">
+    <div>
+      <p class="text-[11px] font-mono uppercase tracking-wider text-arno-terra">Referensi Hasil</p>
+      <h2 class="text-lg font-bold text-arno-ink mt-1">Contoh Output Nyata (Plugged &amp; Unplugged)</h2>
+      <p class="text-sm text-arno-muted mt-1">
+        Ringkasan di bawah menunjukkan bentuk jawaban ideal dari AI setelah Anda menempel prompt di atas.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div class="rounded-xl border border-arno-line bg-arno-bg p-4 space-y-2">
+        <span class="inline-block text-[10px] font-mono uppercase px-2 py-0.5 rounded-full bg-arno-forest text-white">Mode Plugged (Lab Komputer)</span>
+        <p class="text-sm font-semibold text-arno-ink">Aktivitas Inti (20 menit)</p>
+        <p class="text-xs text-arno-muted leading-relaxed">
+          Siswa membuka simulator blok IP di browser, menggeser prefix dari <code>/24</code> ke <code>/26</code>, lalu mencatat perubahan jumlah host pada lembar observasi kelompok.
+        </p>
+      </div>
+
+      <div class="rounded-xl border border-arno-line bg-arno-bg p-4 space-y-2">
+        <span class="inline-block text-[10px] font-mono uppercase px-2 py-0.5 rounded-full bg-arno-sun text-arno-ink font-semibold">Mode Unplugged (Tanpa Komputer)</span>
+        <p class="text-sm font-semibold text-arno-ink">Aktivitas Inti (20 menit)</p>
+        <p class="text-xs text-arno-muted leading-relaxed">
+          Setiap kelompok memotong kertas berpetak menjadi 4 bagian sama besar untuk memodelkan pembagian blok <code>/26</code> (kelipatan 64) dan menuliskan rentang IP pertama–terakhir di papan tulis.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  {% include "shortcodes/sawer.html" %}
   </div>
 
   {% if page.extra.js_module %}

@@ -37,12 +37,23 @@
   </div>
 </section>
 
+<!-- Baris Filter Topik -->
+<nav id="arno-topic-bar" class="px-5 sm:px-6 py-3 border-b border-arno-line flex items-center gap-2 overflow-x-auto text-xs font-mono" aria-label="Filter topik utas">
+  <button type="button" data-topik-filter="semua" class="shrink-0 px-3 py-1.5 rounded-full bg-arno-forest text-white border border-arno-forest transition-colors">Semua</button>
+  <button type="button" data-topik-filter="tv-pid" class="shrink-0 px-3 py-1.5 rounded-full bg-arno-bg text-arno-muted border border-arno-line hover:text-arno-ink transition-colors">#tv-pid</button>
+  <button type="button" data-topik-filter="regulasi" class="shrink-0 px-3 py-1.5 rounded-full bg-arno-bg text-arno-muted border border-arno-line hover:text-arno-ink transition-colors">#regulasi</button>
+  <button type="button" data-topik-filter="literasi-ai" class="shrink-0 px-3 py-1.5 rounded-full bg-arno-bg text-arno-muted border border-arno-line hover:text-arno-ink transition-colors">#literasi-ai</button>
+  <button type="button" data-topik-filter="kelas" class="shrink-0 px-3 py-1.5 rounded-full bg-arno-bg text-arno-muted border border-arno-line hover:text-arno-ink transition-colors">#kelas</button>
+  <button type="button" data-topik-filter="linux" class="shrink-0 px-3 py-1.5 rounded-full bg-arno-bg text-arno-muted border border-arno-line hover:text-arno-ink transition-colors">#linux</button>
+  <button type="button" data-topik-filter="jaringan" class="shrink-0 px-3 py-1.5 rounded-full bg-arno-bg text-arno-muted border border-arno-line hover:text-arno-ink transition-colors">#jaringan</button>
+</nav>
+
 <!-- Feed Utas / Catatan -->
 <section class="divide-y divide-arno-line">
   {% set utas_section = get_section(path="utas/_index.md", metadata_only=false) %}
   {% if utas_section and utas_section.pages | length > 0 %}
     {% for post in utas_section.pages %}
-    <article class="px-5 sm:px-6 py-5 flex items-start gap-3.5 hover:bg-arno-bg/60 transition-colors">
+    <article data-utas-topik="{{ post.extra.topik | default(value='catatan') }}" class="px-5 sm:px-6 py-5 flex items-start gap-3.5 hover:bg-arno-bg/60 transition-colors">
       <div class="w-9 h-9 rounded-full bg-arno-forest text-arno-sun flex items-center justify-center text-sm font-mono font-bold shrink-0">a</div>
       <div class="min-w-0 flex-1 space-y-2.5">
         <div class="flex flex-wrap items-center gap-1.5 text-sm">
@@ -67,6 +78,9 @@
       </div>
     </article>
     {% endfor %}
+    <p id="arno-topic-empty" class="hidden px-5 sm:px-6 py-10 text-sm text-arno-muted text-center">
+      Belum ada utas untuk topik ini. <button type="button" data-topik-filter="semua" class="underline font-semibold text-arno-forest">Tampilkan semua utas</button>
+    </p>
   {% else %}
     <!-- Utas pembuka sementara sebelum folder site/content/utas/ diisi di Tahap 3 -->
     <article class="px-5 sm:px-6 py-6 flex items-start gap-3.5">

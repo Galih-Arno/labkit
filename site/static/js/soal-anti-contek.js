@@ -97,7 +97,7 @@
       card.appendChild(heading);
 
       const paramEl = document.createElement("p");
-      paramEl.className = "text-xs font-mono bg-[#F6F6F3] border border-lab-line px-3 py-2 text-lab-ink";
+      paramEl.className = "text-xs font-mono bg-arno-bg border border-lab-line px-3 py-2 text-lab-ink";
       paramEl.textContent = s.param;
       card.appendChild(paramEl);
 
@@ -110,7 +110,7 @@
       details.className = "border-t border-lab-line pt-2.5";
 
       const summary = document.createElement("summary");
-      summary.className = "text-xs font-mono text-[#234237] cursor-pointer font-semibold select-none";
+      summary.className = "text-xs font-mono text-arno-forest cursor-pointer font-semibold select-none";
       summary.textContent = "Tampilkan / Sembunyikan Kunci Jawaban";
       details.appendChild(summary);
 

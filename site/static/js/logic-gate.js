@@ -54,16 +54,16 @@
 
     btn.classList.remove(
       "bg-emerald-700", "text-white", "border-emerald-700",
-      "bg-white", "text-[#161614]", "border-[#161614]/20",
+      "bg-white", "text-arno-ink", "border-arno-forest/20",
       "opacity-40", "cursor-not-allowed"
     );
 
     if (disabled) {
-      btn.classList.add("bg-white", "text-[#161614]", "border-[#161614]/20", "opacity-40", "cursor-not-allowed");
+      btn.classList.add("bg-white", "text-arno-ink", "border-arno-forest/20", "opacity-40", "cursor-not-allowed");
     } else if (value === 1) {
       btn.classList.add("bg-emerald-700", "text-white", "border-emerald-700");
     } else {
-      btn.classList.add("bg-white", "text-[#161614]", "border-[#161614]/20");
+      btn.classList.add("bg-white", "text-arno-ink", "border-arno-forest/20");
     }
   }
 
@@ -86,8 +86,8 @@
 
       const tr = document.createElement("tr");
       tr.className = isActive
-        ? "bg-[#234237] text-white font-semibold"
-        : "border-t border-[#161614]/15 text-[#161614]";
+        ? "bg-arno-forest text-white font-semibold"
+        : "border-t border-arno-forest/15 text-arno-ink";
 
       const tdA = document.createElement("td");
       tdA.className = "py-2.5 px-4 font-mono";
@@ -117,11 +117,11 @@
     gateButtons.forEach((btn) => {
       const active = btn.getAttribute("data-gate") === state.gate;
       btn.setAttribute("aria-pressed", active ? "true" : "false");
-      btn.classList.toggle("bg-[#161614]", active);
+      btn.classList.toggle("bg-arno-forest", active);
       btn.classList.toggle("text-white", active);
-      btn.classList.toggle("border-[#161614]", active);
+      btn.classList.toggle("border-arno-forest", active);
       btn.classList.toggle("bg-white", !active);
-      btn.classList.toggle("text-[#161614]", !active);
+      btn.classList.toggle("text-arno-ink", !active);
     });
 
     setToggleStyle(btnA, valA, state.a, false);
@@ -137,11 +137,11 @@
     ledText.textContent = String(out);
     ledSub.textContent = out === 1 ? "HIGH (Menyala)" : "LOW (Mati)";
 
-    ledCircle.classList.remove("bg-emerald-600", "text-white", "border-emerald-700", "bg-[#E9E9E2]", "text-[#161614]", "border-[#161614]/25");
+    ledCircle.classList.remove("bg-emerald-600", "text-white", "border-emerald-700", "bg-[#E9E9E2]", "text-arno-ink", "border-arno-forest/25");
     if (out === 1) {
       ledCircle.classList.add("bg-emerald-600", "text-white", "border-emerald-700");
     } else {
-      ledCircle.classList.add("bg-[#E9E9E2]", "text-[#161614]", "border-[#161614]/25");
+      ledCircle.classList.add("bg-[#E9E9E2]", "text-arno-ink", "border-arno-forest/25");
     }
 
     renderTruthTable(cfg);

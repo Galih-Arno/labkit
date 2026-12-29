@@ -25,7 +25,6 @@ ROUTES = [
     "/simulator/visual-subnetting-ipv4/",
     "/simulator/logic-gate-lab/",
     "/simulator/ai-classification-bias-lab/",
-    "/file-lab/lab-troubleshooting-jaringan-dasar/",
     "/file-lab/starter-kit-linux-mikrotik-ram-4gb/",
     "/file-lab/kit-kartu-unplugged-coding-a4/",
 ]

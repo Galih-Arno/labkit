@@ -51,3 +51,4 @@ Dokumen ini mencatat setiap tonggak selesai, hasil audit, dan langkah berikutnya
 - [x] Ditambahkan `docs/00-master-blueprint-arnoloka.md` (hasil riset data 2025-2026, saringan Tes Pengganti AI & TV PID, arsitektur flywheel, 6 celah lapangan, benchmark YouTube).
 - [x] Ditambahkan `docs/11-youtube-content-architecture.md` (jembatan Linux -> Edukasi, 4 pilar konten, anatomi 5-8 menit, 12 episode perdana).
 - [x] Diperbarui `docs/02-content-schema.md`, `docs/06-roadmap.md`, `docs/09-sitemap-and-routing.md`, dan `AGENTS.md` bagian 10.
+- [x] Tahap 1 selesai: RSS Feed `/rss.xml`, filter `#topik` nyata (`?topik=` + chip bar di beranda), dan Mode Lebar / TV PID di ketiga template simulator.

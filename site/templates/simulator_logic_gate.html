@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block title %}{{ page.title }} | {{ config.extra.brand_name }}{% endblock title %}
 {% block content %}
-<article class="w-full px-6 sm:px-10 lg:px-16 py-12 lg:py-16">
+<article class="w-full px-6 sm:px-10 lg:px-10 py-12 lg:py-16">
   <header class="max-w-5xl border-b border-lab-line pb-8 mb-10">
     <div class="flex flex-wrap items-center gap-3 text-[11px] font-mono uppercase tracking-[0.15em] text-lab-muted mb-4">
       <span>Simulator</span>
@@ -9,6 +9,10 @@
       <span>SMP / SMA / SMK</span>
       <span>&middot;</span>
       <span>Offline-Ready</span>
+      <button type="button" data-wide-toggle aria-pressed="false"
+        class="arno-tv-btn ml-auto inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-arno-line bg-arno-bg text-arno-ink hover:border-arno-forest hover:text-arno-forest font-mono text-xs font-semibold transition-colors cursor-pointer">
+        Mode TV PID / Lebar
+      </button>
     </div>
     <h1 class="text-3xl sm:text-5xl font-semibold tracking-tight text-lab-ink leading-tight mb-4">
       {{ page.title }}
@@ -82,7 +86,7 @@
         </div>
         <table class="w-full text-left text-sm">
           <thead>
-            <tr class="text-xs font-mono uppercase text-lab-muted bg-[#F6F6F3]">
+            <tr class="text-xs font-mono uppercase text-lab-muted bg-arno-bg">
               <th class="py-2.5 px-4">A</th>
               <th id="th-b" class="py-2.5 px-4">B</th>
               <th class="py-2.5 px-4">Y</th>

@@ -201,4 +201,78 @@
   bindQuickSearch();
   bindBookmarkToggle();
   renderSavedPage();
+function bindTopicFilter() {
+    var buttons = document.querySelectorAll("[data-topik-filter]");
+    var articles = document.querySelectorAll("article[data-utas-topik]");
+    var emptyMsg = document.getElementById("arno-topic-empty");
+    if (!buttons.length || !articles.length) return;
+
+    function applyFilter(topik) {
+      var target = (topik || "semua").toLowerCase();
+      var visible = 0;
+
+      articles.forEach(function (art) {
+        var t = (art.getAttribute("data-utas-topik") || "").toLowerCase();
+        var show = target === "semua" || t === target;
+        art.classList.toggle("hidden", !show);
+        if (show) visible += 1;
+      });
+
+      if (emptyMsg) {
+        emptyMsg.classList.toggle("hidden", visible > 0);
+      }
+
+      document.querySelectorAll("#arno-topic-bar [data-topik-filter]").forEach(function (btn) {
+        var active = (btn.getAttribute("data-topik-filter") || "").toLowerCase() === target;
+        btn.classList.toggle("bg-arno-forest", active);
+        btn.classList.toggle("text-white", active);
+        btn.classList.toggle("border-arno-forest", active);
+        btn.classList.toggle("bg-arno-bg", !active);
+        btn.classList.toggle("text-arno-muted", !active);
+        btn.classList.toggle("border-arno-line", !active);
+      });
+    }
+
+    buttons.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var val = btn.getAttribute("data-topik-filter") || "semua";
+        applyFilter(val);
+        if (window.history && window.history.replaceState) {
+          var nextUrl = val === "semua" ? window.location.pathname : window.location.pathname + "?topik=" + encodeURIComponent(val);
+          window.history.replaceState(null, "", nextUrl);
+        }
+      });
+    });
+
+    var params = new URLSearchParams(window.location.search);
+    var initial = params.get("topik");
+    if (initial) {
+      applyFilter(initial);
+    }
+  }
+
+  function bindWideMode() {
+    var toggles = document.querySelectorAll("[data-wide-toggle]");
+    if (!toggles.length) return;
+
+    function sync(isWide) {
+      document.body.classList.toggle("arno-wide", isWide);
+      toggles.forEach(function (btn) {
+        btn.setAttribute("aria-pressed", isWide ? "true" : "false");
+        btn.textContent = isWide ? "Keluar Mode Lebar" : "Mode TV PID / Lebar";
+        btn.classList.toggle("bg-arno-forest", isWide);
+        btn.classList.toggle("text-white", isWide);
+        btn.classList.toggle("border-arno-forest", isWide);
+      });
+    }
+
+    toggles.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        sync(!document.body.classList.contains("arno-wide"));
+      });
+    });
+  }
+
+  bindTopicFilter();
+  bindWideMode();
 })();

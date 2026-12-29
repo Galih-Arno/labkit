@@ -4,7 +4,8 @@ description = "Catatan personal arnoloka seputar praktik jaringan, mengajar TKJ,
 default_language = "id"
 compile_sass = false
 build_search_index = false
-generate_feeds = false
+generate_feeds = true
+feed_filenames = ["rss.xml"]
 
 taxonomies = [
   { name = "jenjang", feed = false },

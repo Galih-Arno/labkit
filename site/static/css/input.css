@@ -37,3 +37,17 @@ body {
   color: var(--color-arno-ink);
   font-family: var(--font-sans);
 }
+/* Mode Lebar / TV PID untuk halaman simulator */
+body.arno-wide #arno-right-panel {
+  display: none !important;
+}
+body.arno-wide #arno-main-container {
+  max-width: 100%;
+}
+.arno-tv-btn {
+  min-height: 44px;
+}
+body.arno-wide button,
+body.arno-wide input[type="range"] {
+  min-height: 44px;
+}
