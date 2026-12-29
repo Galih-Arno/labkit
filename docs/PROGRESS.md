@@ -25,3 +25,10 @@ Dokumen ini mencatat setiap tonggak selesai, hasil audit, dan langkah berikutnya
 - [ ] Masuk Fase 1: cek instalasi Zola & Tailwind Standalone CLI di sistem.
 - [x] Aset Gelombang 1 selesai: Visual Subnetting IPv4, Generator RPP KKA Mode Ganda, dan Lab Troubleshooting Jaringan Dasar.
 - [x] Konfigurasi GitHub Pages workflow (.github/workflows/deploy.yml) siap deploy.
+
+## Pembaruan Gelombang 2 & Item Tertunda (29 Desember 2026)
+- [x] Push Gelombang 2 ke GitHub (commit d7dabeb):
+  - /simulator/logic-gate-lab/
+  - /guru/pembuat-lkpd-rubrik-pbl/
+  - /file-lab/starter-kit-linux-mikrotik-ram-4gb/
+- [ ] **TERTUNDA:** Pembuatan 5 file Cisco Packet Tracer (.pkt) asli untuk `/file-lab/lab-troubleshooting-jaringan-dasar/`, perhitungan SHA-256 (`SHA256SUMS.txt`), dan unggah ke GitHub Releases (tag `v1.0.0-lab-pkt`).
