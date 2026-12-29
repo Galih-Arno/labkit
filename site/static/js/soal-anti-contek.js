@@ -26,11 +26,14 @@
     const oct = 10 + ((idx * 7 + offset * 13) % 200);
     const cidrList = [25, 26, 27, 28];
     const cidr = cidrList[(idx + offset) % cidrList.length];
-    const hostOffset = 10 + ((idx * 5 + offset * 3) % 15);
+    const blockSize = Math.pow(2, 32 - cidr); // /25=128, /26=64, /27=32, /28=16
+    const lastUsable = blockSize - 2; // /28 -> 14
+    const maxHost = Math.max(2, lastUsable - 1);
+    const hostOffset = 2 + ((idx * 3 + offset * 2) % (maxHost - 1));
     const netBase = "192.168." + oct + ".0/" + cidr;
     const pc1 = "192.168." + oct + "." + hostOffset;
     const gw = "192.168." + oct + ".1";
-    const badGw = "192.168." + oct + ".254";
+    const badGw = "192.168." + oct + "." + lastUsable;
     const port = 2 + ((idx + offset) % 12);
 
     if (topic === "ipv4") {

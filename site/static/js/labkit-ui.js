@@ -3,6 +3,17 @@
 
   var BOOKMARK_KEY = "arnoloka_saved_v1";
 
+  function registerSW() {
+    var swUrl = document.body.getAttribute("data-sw-url");
+    if (swUrl && "serviceWorker" in navigator) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register(swUrl).catch(function () {
+          // Abaikan jika browser membatasi SW
+        });
+      });
+    }
+  }
+
   function fallbackCopy(text, done) {
     var ta = document.createElement("textarea");
     ta.value = text;
@@ -68,7 +79,7 @@
     if (!input) return;
     input.addEventListener("input", function () {
       var q = (input.value || "").trim().toLowerCase();
-      var items = document.querySelectorAll("main article, main section > a");
+      var items = document.querySelectorAll("main article, main section > a, main .grid > a");
       items.forEach(function (el) {
         if (!q) {
           el.classList.remove("hidden");
@@ -101,7 +112,7 @@
     }
   }
 
-  function bindBookmarks() {
+  function bindBookmarkToggle() {
     var toggle = document.querySelector("[data-bookmark-toggle]");
     var article = document.querySelector("article[data-utas-slug]");
     if (!toggle || !article) return;
@@ -133,8 +144,61 @@
     syncLabel();
   }
 
+  function renderSavedPage() {
+    var listEl = document.getElementById("arno-saved-list");
+    var emptyEl = document.getElementById("arno-saved-empty");
+    var clearBtn = document.getElementById("arno-clear-bookmarks");
+    if (!listEl || !emptyEl) return;
+
+    function draw() {
+      var list = readBookmarks();
+      while (listEl.firstChild) listEl.removeChild(listEl.firstChild);
+
+      if (!list.length) {
+        emptyEl.classList.remove("hidden");
+        return;
+      }
+      emptyEl.classList.add("hidden");
+
+      list.forEach(function (item) {
+        var row = document.createElement("div");
+        row.className = "flex items-center justify-between gap-3 rounded-xl border border-arno-line bg-arno-bg px-4 py-3";
+
+        var link = document.createElement("a");
+        link.href = item.url;
+        link.textContent = item.title;
+        link.className = "text-sm font-semibold text-arno-ink hover:text-arno-forest";
+
+        var rm = document.createElement("button");
+        rm.type = "button";
+        rm.textContent = "Hapus";
+        rm.className = "text-xs font-mono text-arno-muted hover:text-arno-terra shrink-0";
+        rm.addEventListener("click", function () {
+          var next = readBookmarks().filter(function (x) { return x.slug !== item.slug; });
+          writeBookmarks(next);
+          draw();
+        });
+
+        row.appendChild(link);
+        row.appendChild(rm);
+        listEl.appendChild(row);
+      });
+    }
+
+    if (clearBtn) {
+      clearBtn.addEventListener("click", function () {
+        writeBookmarks([]);
+        draw();
+      });
+    }
+
+    draw();
+  }
+
+  registerSW();
   bindCopyButtons();
   bindPrintButtons();
   bindQuickSearch();
-  bindBookmarks();
+  bindBookmarkToggle();
+  renderSavedPage();
 })();

@@ -7,7 +7,7 @@ date = 2026-12-29
 topik = "jaringan"
 label_lampiran = "Rak labkit · Simulator"
 judul_lampiran = "Visual Subnetting IPv4"
-url_lampiran = "/simulator/visual-subnetting-ipv4/"
+url_lampiran = "simulator/visual-subnetting-ipv4/"
 video_url = ""
 video_judul = ""
 +++

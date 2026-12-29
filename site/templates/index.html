@@ -59,7 +59,7 @@
           {% endif %}
         </a>
         {% if post.extra.url_lampiran %}
-        <a href="{{ post.extra.url_lampiran }}" class="block rounded-xl border border-arno-line bg-arno-bg px-4 py-3 hover:border-arno-terra transition-colors">
+        <a href="{% if "http" in post.extra.url_lampiran %}{{ post.extra.url_lampiran }}{% else %}{{ get_url(path=post.extra.url_lampiran) }}{% endif %}" class="block rounded-xl border border-arno-line bg-arno-bg px-4 py-3 hover:border-arno-terra transition-colors">
           <p class="text-[11px] font-mono uppercase tracking-wider text-arno-terra">{{ post.extra.label_lampiran | default(value="Lampiran") }}</p>
           <p class="text-sm font-semibold text-arno-ink">{{ post.extra.judul_lampiran | default(value="Buka tautan") }}</p>
         </a>

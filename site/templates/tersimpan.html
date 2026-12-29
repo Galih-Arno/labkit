@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}{{ page.title }} | {{ config.title }}{% endblock title %}
+{% block content %}
+<header class="px-5 sm:px-6 py-6 border-b border-arno-line flex flex-wrap items-center justify-between gap-4">
+  <div>
+    <h1 class="text-2xl font-bold tracking-tight text-arno-ink">{{ page.title }}</h1>
+    <p class="text-sm text-arno-muted mt-1">{{ page.description }}</p>
+  </div>
+  <button id="arno-clear-bookmarks" type="button"
+          class="px-4 py-2 rounded-full border border-arno-line bg-arno-bg text-xs font-mono font-semibold text-arno-ink hover:border-arno-terra hover:text-arno-terra transition-colors">
+    Bersihkan Semua Data
+  </button>
+</header>
+
+<section class="px-5 sm:px-6 py-6">
+  <div id="arno-saved-list" class="space-y-3"></div>
+  <p id="arno-saved-empty" class="text-sm text-arno-muted py-8 text-center">
+    Belum ada utas yang disimpan di browser ini. Buka salah satu utas lalu klik <strong>Simpan di browser</strong>.
+  </p>
+  <p class="text-xs text-arno-muted mt-8 pt-4 border-t border-arno-line">
+    Catatan privasi: data hanya tersimpan di <code>localStorage</code> perangkat Anda dan tidak pernah dikirim ke server. Jika menggunakan komputer lab bersama, klik <strong>Bersihkan Semua Data</strong> setelah selesai.
+  </p>
+</section>
+{% endblock content %}

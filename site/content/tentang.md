@@ -1,17 +1,19 @@
 +++
-title = "Tentang labkit"
-description = "Latar belakang, prinsip perancangan, dan lisensi penggunaan sumber daya edukasi terbuka labkit."
+title = "Tentang arnoloka"
+description = "Ruang catatan personal arnoloka seputar praktik jaringan, mengajar TKJ, dan eksperimen ringan di rak labkit."
 date = 2026-12-29
 +++
 
-labkit dibangun oleh seorang guru TKJ dan praktisi lab yang berfokus pada pembuatan alat ajar digital ringan untuk sekolah Indonesia dari jenjang SD hingga SMK.
+**arnoloka** adalah situs mini personal untuk menumpuk catatan mengajar, eksperimen kecil, dan topik yang sedang dipelajari—dibangun statis tanpa iklan maupun pelacak agar tetap ringan dan tenang dibaca.
 
-## Prinsip Utama
-- 100% gratis dan tanpa iklan agar aman serta tenang digunakan di ruang kelas maupun proyektor.
-- Dirancang agar tetap ringan pada laptop spesifikasi rendah dan dapat digunakan saat koneksi internet terbatas.
-- Setiap alat dikembangkan bertahap bersama panduan penggunaan singkat dan video demonstrasi.
+Semua alat bantu guru, simulator interaktif, dan file praktik jaringan disimpan rapi di dalam rak **labkit**.
+
+## Prinsip Sederhana
+- Ringan dan aman untuk laptop lab sekolah berspesifikasi terbatas.
+- Tanpa iklan, tanpa *pop-up*, dan tanpa pengiriman data siswa ke server mana pun.
+- Video YouTube [@arnoloka](https://www.youtube.com/channel/UCTeDg8olyJ7zkTfYF5paGhQ) hanya hadir sebagai pelengkap opsional pada catatan yang relevan.
 
 ## Lisensi & Atribusi
 - Kode sumber web dan simulator: MIT License.
 - Materi ajar, panduan, dan file cetak: CC BY-SA 4.0.
-- Nama brand, identitas visual, dan tautan donasi resmi milik pembuat asli tidak termasuk dalam lisensi terbuka dan wajib diganti apabila proyek ini di-fork.
+- Nama brand, identitas visual, dan tautan apresiasi resmi milik pembuat asli wajib diganti apabila proyek ini di-fork.

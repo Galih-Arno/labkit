@@ -40,3 +40,6 @@ Dokumen ini mencatat setiap tonggak selesai, hasil audit, dan langkah berikutnya
 - [x] Tahap 3: Sistem utas bersambung (`site/content/utas/`, template `utas_page.html` dengan pemisah `<!-- lanjut -->`), utas perdana, pencarian cepat klien & bookmark lokal `localStorage` di `labkit-ui.js`.
 - [x] Composer lokal: `tools/composer.html` (di luar `site/`, tidak ikut ter-publish) untuk menulis utas ala modal *New thread* dan ekspor file `.md`.
 - [x] Verifikasi lokal: `zola check` & `zola build` lolos bersih (12 pages, 0 orphan, 5 sections) dan tampilan terverifikasi di `http://127.0.0.1:1111`.
+## Tahap 4A & 4B (Perbaikan Cangkang & Rak labkit)
+- [x] Tahap 4A: Fix `url_lampiran` pakai `get_url()` di `index.html` & `utas_page.html`, fix search di `/labkit/`, registrasi `sw.js` di `base.html`, halaman `/tersimpan/` (`localStorage` + tombol Bersihkan Semua Data), dan `tools/composer.html` lengkap 10 alat.
+- [x] Tahap 4B: Fix bug logika subnet `/28` di `soal-anti-contek.js`, tambah badge metadata `mode` & `jenjang` di `labkit_shelf.html`, serta perbarui `/tentang/` ke profil `arnoloka`.

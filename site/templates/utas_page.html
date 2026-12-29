@@ -47,7 +47,7 @@
       </div>
 
       {% if loop.first and page.extra.url_lampiran %}
-      <a href="{{ page.extra.url_lampiran }}" class="block rounded-xl border border-arno-line bg-arno-bg px-4 py-3 hover:border-arno-terra transition-colors">
+      <a href="{% if "http" in page.extra.url_lampiran %}{{ page.extra.url_lampiran }}{% else %}{{ get_url(path=page.extra.url_lampiran) }}{% endif %}" class="block rounded-xl border border-arno-line bg-arno-bg px-4 py-3 hover:border-arno-terra transition-colors">
         <p class="text-[11px] font-mono uppercase tracking-wider text-arno-terra">{{ page.extra.label_lampiran | default(value="Rak labkit") }}</p>
         <p class="text-sm font-semibold text-arno-ink mt-0.5">{{ page.extra.judul_lampiran | default(value="Buka lampiran") }}</p>
       </a>
