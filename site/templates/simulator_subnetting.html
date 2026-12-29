@@ -134,7 +134,7 @@
   </div>
 
   {% if page.extra.js_module %}
-  <script src="/js/{{ page.extra.js_module }}" defer></script>
+  <script src="{{ get_url(path='js/' ~ page.extra.js_module) }}" defer></script>
   {% endif %}
 </article>
 {% endblock content %}
