@@ -43,3 +43,11 @@ Dokumen ini mencatat setiap tonggak selesai, hasil audit, dan langkah berikutnya
 ## Tahap 4A & 4B (Perbaikan Cangkang & Rak labkit)
 - [x] Tahap 4A: Fix `url_lampiran` pakai `get_url()` di `index.html` & `utas_page.html`, fix search di `/labkit/`, registrasi `sw.js` di `base.html`, halaman `/tersimpan/` (`localStorage` + tombol Bersihkan Semua Data), dan `tools/composer.html` lengkap 10 alat.
 - [x] Tahap 4B: Fix bug logika subnet `/28` di `soal-anti-contek.js`, tambah badge metadata `mode` & `jenjang` di `labkit_shelf.html`, serta perbarui `/tentang/` ke profil `arnoloka`.
+- [x] Hapus sementara `lab-troubleshooting-jaringan-dasar` (konten, template, spec, opsi composer) agar fokus menyiapkan tempat tanpa halaman menggantung.
+- [x] Fokus terarah Zona Guru: `site/content/guru/_index.md` diperbarui dengan alur 4 langkah & peringatan privasi AI.
+- [x] Zona Guru Langkah 2: tambah contoh output nyata Plugged & Unplugged di `guru_rpp_kka.html`.
+## Konsolidasi Riset & Master Blueprint arnoloka
+- [x] Dokumen usang (`00-vision-and-scope.md`, `03-asset-catalog.md`, `04-ui-ux-system.md`, serta versi lama `02`, `06`, `09`) diarsipkan ke `docs/legacy/`.
+- [x] Ditambahkan `docs/00-master-blueprint-arnoloka.md` (hasil riset data 2025-2026, saringan Tes Pengganti AI & TV PID, arsitektur flywheel, 6 celah lapangan, benchmark YouTube).
+- [x] Ditambahkan `docs/11-youtube-content-architecture.md` (jembatan Linux -> Edukasi, 4 pilar konten, anatomi 5-8 menit, 12 episode perdana).
+- [x] Diperbarui `docs/02-content-schema.md`, `docs/06-roadmap.md`, `docs/09-sitemap-and-routing.md`, dan `AGENTS.md` bagian 10.

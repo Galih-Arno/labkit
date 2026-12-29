@@ -1,31 +1,32 @@
-# 09 - Sitemap, Information Architecture, dan Routing (labkit)
+# 09 - Sitemap, Information Architecture, dan Routing (arnoloka)
 
 ## 1. Prinsip Routing
-- URL pendek, kebab-case, mudah dibaca manusia, dan ramah SEO.
-- Setiap aset memiliki satu halaman tujuan spesifik (landing page alat) agar tautan dari deskripsi video YouTube langsung menuju alat yang dibahas (prinsip 1 Aset = 2 Output).
-- Struktur folder site/content/ langsung mencerminkan URL publik di Zola.
+- URL pendek, kebab-case, dan selalu dirender lewat get_url() agar aman di subpath GitHub Pages (/labkit/).
+- Setiap alat dan file offline memiliki 1 halaman tujuan spesifik untuk tautan deskripsi YouTube & distribusi WA MGMP.
+- Catatan migrasi: rute /labkit/ saat ini menghasilkan /labkit/labkit/ di GitHub Pages hingga pindah ke custom domain atau repo utama.
 
-## 2. Peta Situs (Sitemap)
-- /                                                 -> Beranda (indeks editorial & pengenalan)
-- /guru/                                            -> Indeks Zona A: Ruang Guru
-  - /guru/generator-rpp-kka-mode-ganda/             -> Aset #3: Chained-prompt RPP KKA
-  - /guru/pembuat-lkpd-rubrik-pbl/                  -> Aset #5: LKPD & rubrik skala 1-4
-  - /guru/one-click-layout-rpp-rapi/                -> Aset #6: Perapi format dokumen AI
-  - /guru/generator-soal-troubleshooting-anti-contek/ -> Aset #9: Variasi soal praktik
-- /simulator/                                       -> Indeks Zona B: Simulator Lab Virtual
-  - /simulator/visual-subnetting-ipv4/              -> Aset #2: Simulator subnetting IPv4
-  - /simulator/logic-gate-lab/                      -> Aset #4: Gerbang logika interaktif
-  - /simulator/ai-classification-bias-lab/          -> Aset #8: Simulasi bias data AI
-- /file-lab/                                        -> Indeks Zona C: Gudang File Praktik
-  - /file-lab/lab-troubleshooting-jaringan-dasar/   -> Aset #1: 5 file .pkt error
-  - /file-lab/starter-kit-linux-mikrotik-ram-4gb/   -> Aset #7: Skrip .rsc & bash
-  - /file-lab/kit-kartu-unplugged-coding-a4/        -> Aset #10: PDF A4 siap cetak
-- /jenjang/                                         -> Taksonomi otomatis Zola (smk, sma, smp, sd)
-- /tentang/                                         -> Profil kreator, lisensi, dan etika penggunaan
+## 2. Peta Situs Aktif & Rencana
+- /                                                 -> Timeline Utas personal arnoloka (target filter #tv-pid, #regulasi, #literasi-ai, #kelas, #linux, #jaringan)
+- /utas/<slug>/                                     -> Halaman utas bersambung (1/2, 2/2) + kartu lampiran tipis
+- /labkit/                                          -> Indeks rak alat labkit
+  - /guru/                                          -> Indeks utilitas kerja guru & literasi regulasi
+    - /guru/generator-soal-troubleshooting-anti-contek/ -> [AKTIF] Variasi soal praktik unik (bug /28 sudah diperbaiki)
+    - /guru/bedah-nilai-remedial/                   -> [RENCANA] Olah Excel/CSV lokal -> analisis butir & remedial TP
+    - /guru/mode-kelas-bersih/                      -> [RENCANA] Timer praktik, pengacak kelompok, papan skor tanpa iklan
+    - /guru/ceklis-aman-tv-pid-dan-rpp-2026/        -> [RENCANA] Cheatsheet 1 layar siap cetak/offline
+    - /guru/generator-rpp-kka-mode-ganda/           -> [EVALUASI] Prompt-only lama (opsional/arsip)
+    - /guru/pembuat-lkpd-rubrik-pbl/                -> [EVALUASI] Prompt-only lama (opsional/arsip)
+    - /guru/one-click-layout-rpp-rapi/              -> [EVALUASI] Apps Script lama (opsional/arsip)
+  - /simulator/                                     -> Media interaktif siap proyektor & TV PID
+    - /simulator/visual-subnetting-ipv4/            -> [AKTIF] Target mode lebar & ekspor HTML offline
+    - /simulator/logic-gate-lab/                    -> [AKTIF] Target sentuh besar TV PID
+    - /simulator/ai-classification-bias-lab/        -> [AKTIF] Target tambah plot titik data visual nyata
+  - /file-lab/                                      -> Paket offline & cetak A4 presisi
+    - /file-lab/starter-kit-linux-mikrotik-ram-4gb/ -> [AKTIF] Skrip ringan & panduan server lokal
+    - /file-lab/kit-kartu-unplugged-coding-a4/      -> [AKTIF] Kartu cetak A4 + watermark
+    - /file-lab/template-media-html-tv-pid/         -> [RENCANA] Template HTML tunggal siap flashdisk
+- /tersimpan/                                       -> Bookmark lokal (localStorage + Bersihkan Semua Data)
+- /tentang/                                         -> Profil arnoloka, prinsip privasi, lisensi MIT/CC BY-SA, apresiasi
+- /rss.xml                                          -> [RENCANA] Feed RSS bawaan Zola
 
-## 3. Alur Pengguna (User Flow)
-1. Masuk dari Beranda, pencarian Google, atau tautan deskripsi YouTube.
-2. Membaca ringkasan singkat (masalah yang diselesaikan & kompatibilitas perangkat).
-3. Menggunakan alat utama secara langsung (copy prompt / jalankan simulator / unduh file).
-4. Melihat panduan 3 langkah & video pendamping YouTube jika butuh contoh.
-5. Menemukan kotak apresiasi sukarela (sawer()) di bagian paling bawah setelah alat selesai digunakan.
+Catatan: tools/composer.html berada di luar folder site/ (khusus lokal di laptop, tidak ikut ter-publish).

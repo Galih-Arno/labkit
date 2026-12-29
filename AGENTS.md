@@ -132,3 +132,7 @@ Rujukan lengkap ada di `docs/07-security-hardening.md`. Aturan singkat yang waji
 - Identitas utama diperbarui menjadi **arnoloka** (official mini ala Threads); **labkit** berfungsi sebagai rak alat di dalamnya.
 - Palet warna aktif mengacu pada `docs/10-arnoloka-threads-redesign.md`: latar `#FAF9F7`, permukaan `#FFFFFF`, teks `#181715`, primer `#A2582A`, sekunder `#1C4E29`, aksen `#FBE112` (teks gelap di atas kuning).
 - Gunakan gaya tulis personal & tenang tanpa bahasa promosi berlebihan; utas bersambung dikelola di `site/content/utas/` dan disusun lokal melalui `tools/composer.html` (tidak dipublikasikan).
+## 10. Strategi Aktif, Saringan Produk, & Rujukan Dokumen (2026)
+- Rujukan strategi induk terbaru adalah `docs/00-master-blueprint-arnoloka.md`, arsitektur YouTube di `docs/11-youtube-content-architecture.md`, dan sistem visual di `docs/10-arnoloka-threads-redesign.md`. Dokumen lama di `docs/legacy/` hanya disimpan sebagai arsip historis.
+- Sebelum membangun alat atau fitur baru di rak `labkit`, wajib lulus **Tes Pengganti AI** (gagal dikerjakan chatbot secara akurat/aman dalam 15 detik) dan **Tes TV PID & Kelas Nyata** (terbaca jelas, tombol >= 44px-48px, jalan offline/RAM 4GB, tanpa login/iklan).
+- Seluruh aset visual & cetak yang diekspor tetap menyertakan watermark halus `arnoloka` dan URL resmi untuk distribusi *dark social* (grup WA MGMP & flashdisk sekolah).

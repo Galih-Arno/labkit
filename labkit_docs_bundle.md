@@ -139,36 +139,73 @@ Rujukan lengkap ada di `docs/07-security-hardening.md`. Aturan singkat yang waji
 - Identitas utama diperbarui menjadi **arnoloka** (official mini ala Threads); **labkit** berfungsi sebagai rak alat di dalamnya.
 - Palet warna aktif mengacu pada `docs/10-arnoloka-threads-redesign.md`: latar `#FAF9F7`, permukaan `#FFFFFF`, teks `#181715`, primer `#A2582A`, sekunder `#1C4E29`, aksen `#FBE112` (teks gelap di atas kuning).
 - Gunakan gaya tulis personal & tenang tanpa bahasa promosi berlebihan; utas bersambung dikelola di `site/content/utas/` dan disusun lokal melalui `tools/composer.html` (tidak dipublikasikan).
+## 10. Strategi Aktif, Saringan Produk, & Rujukan Dokumen (2026)
+- Rujukan strategi induk terbaru adalah `docs/00-master-blueprint-arnoloka.md`, arsitektur YouTube di `docs/11-youtube-content-architecture.md`, dan sistem visual di `docs/10-arnoloka-threads-redesign.md`. Dokumen lama di `docs/legacy/` hanya disimpan sebagai arsip historis.
+- Sebelum membangun alat atau fitur baru di rak `labkit`, wajib lulus **Tes Pengganti AI** (gagal dikerjakan chatbot secara akurat/aman dalam 15 detik) dan **Tes TV PID & Kelas Nyata** (terbaca jelas, tombol >= 44px-48px, jalan offline/RAM 4GB, tanpa login/iklan).
+- Seluruh aset visual & cetak yang diekspor tetap menyertakan watermark halus `arnoloka` dan URL resmi untuk distribusi *dark social* (grup WA MGMP & flashdisk sekolah).
 
 =========================================
-FILE: docs/00-vision-and-scope.md
+FILE: docs/00-master-blueprint-arnoloka.md
 =========================================
-# 00 - Visi, Strategi, dan Ruang Lingkup (labkit)
+# 00 - Master Blueprint arnoloka (Website, Rak labkit, & YouTube)
 
-## 1. Identitas Proyek
-- Nama: labkit
-- Kreator: Guru TKJ & S1 Teknik Informatika (Tech-Educator & Praktisi Lab)
-- Visi: Ekosistem edukasi digital terbuka (open-resource) bagi guru dan siswa Indonesia (SD hingga SMK) yang berfokus pada Simulasi Lab Virtual, Otomatisasi Kerja Guru, dan Gudang File Praktik.
+> Status: Aktif (Single Source of Truth strategi & arah produk)
+> Menggantikan: docs/legacy/00-vision-and-scope.md, 03-asset-catalog.md, 04-ui-ux-system.md
 
-## 2. Prinsip Utama: "1 Aset = 2 Output"
-Setiap aset praktis yang selesai dibuat menghasilkan dua keluaran sekaligus:
-1. Website (labkit): Halaman alat/simulator/prompt/file siap pakai dengan panduan 3 langkah.
-2. YouTube: Video demo santai (5-10 menit) yang menautkan langsung ke halaman aset tersebut.
+## 1. Identitas & Posisi Strategis
+- Brand utama: arnoloka (official mini ala Threads & kanal literasi teknologi pendidikan membumi).
+- Rak alat di dalam web: labkit (utilitas deterministik, simulator siap TV PID, & paket file offline).
+- Profil kreator: Guru TKJ (S1 Teknik Informatika) & praktisi Linux.
+- Keunggulan langka: Berada di celah kosong antara kreator guru (Canva/Quizizz/freemium) dan kreator IT (tutorial teknis kaku) — yaitu teknologi ringan, Rp0 selamanya, ramah PC tua & TV PID/IFP, sekaligus selaras aturan sekolah Indonesia.
+- Misi: Menjembatani jurang literasi teknologi guru (terutama guru senior & sekolah minim internet) lewat solusi 5-8 menit yang tinggal pakai.
 
-## 3. Strategi Penetrasi (Beachhead Strategy)
-Meski visi jangka panjang mencakup SD-SMK, urutan eksekusi diprioritaskan agar kuat secara otoritas:
-1. Prioritas 1: SMK (TJKT/RPL) & Guru Informatika (keunggulan utama kreator).
-2. Prioritas 2: SMP & SMA (simulator visual & rubrik proyek KKA).
-3. Prioritas 3: SD (Unplugged Coding & RPP tanpa komputer).
+## 2. Dua Saringan Wajib Sebelum Membuat Alat atau Video
+1. Tes Pengganti AI:
+   - Lolos (Bangun): gagal dikerjakan chatbot dalam 15 detik secara akurat/aman (olah nilai asli lokal, cetak A4/F4 presisi tanpa tanda tangan terpotong, soal unik deterministik tiap meja, alat live kelas bebas iklan, file HTML offline).
+   - Gugur (Jangan bangun): bisa langsung diminta ke Gemini/ChatGPT dalam 1 kalimat (draf teks RPP generik, ide esai, perapi Markdown ** / ##, deskripsi rubrik umum).
+2. Tes TV PID & Kelas Nyata:
+   - Lolos: terbaca jelas dari bangku belakang, tombol ramah sentuh (>= 44px-48px), bisa jalan offline dari flashdisk / PC RAM 4GB, tanpa login/pop-up.
+   - Gugur: butuh internet kencang, akun baru, langganan berbayar, atau panduan berjam-jam (webinar fatigue).
 
-## 4. Model Monetisasi (Low-Friction Appreciation)
-- 100% Gratis & Tanpa Iklan: Tidak ada paywall atau pop-up yang mengganggu kegiatan belajar di kelas.
-- Tip Jar (Peak Gratitude): Kotak apresiasi (QRIS statis / Saweria / Trakteer) diletakkan secara elegan di bawah area hasil/unduhan setelah pengguna merasakan manfaatnya.
+## 3. Arsitektur Ekosistem (Flywheel Organik)
+- YouTube (@arnoloka): tutorial tenang 5-8 menit, tautan deskripsi & pinned comment langsung ke halaman alat spesifik.
+- Web arnoloka (/ & /utas/): jurnal hidup ala Threads (catatan kelas, literasi AI, bedah regulasi) dengan kartu lampiran tipis opsional.
+- Rak labkit (/labkit/): utilitas deterministik, simulator mode lebar TV PID, & paket HTML/PDF offline.
+- Distribusi Dark Social (WA MGMP & flashdisk): setiap file ekspor/cetak menyertakan watermark halus arnoloka & URL resmi agar penyebaran tetap membawa balik audiens.
+- Monetisasi tenang (Low-Friction Appreciation): 100% gratis, tanpa iklan/paywall; tautan apresiasi sukarela hanya di /tentang/ dan akhir halaman alat selesai digunakan.
 
-## 5. Non-Goals (Yang Tidak Dikerjakan)
-- Tidak membangun sistem login/akun pengguna atau backend database di fase awal.
-- Tidak menggunakan framework JS berat (React/Next.js/Node.js).
-- Tidak mengejar produksi video sinematik berdurasi panjang.
+## 4. Validasi Riset Lapangan (Data 2025-2026)
+- Gelombang TV PID/IFP (Inpres No. 7 Tahun 2025, ditetapkan 27 Maret 2025): distribusi PID ke 288.865 sekolah pada 2025 (dasbor resmi PID Kemendikdasmen: 288.872 sekolah / 289.638 unit IFP); per Oktober 2026 baru mencapai 72.258 unit (~9,7% target 2026). Dirjen Gogot Suharwoto menekankan perangkat, konten, dan pendampingan harus satu paket; belum ada ukuran rutin pemakaian di kelas.
+- Pembaruan regulasi kurikulum & RPP:
+  - Permendikdasmen No. 1 Tahun 2026 tentang Standar Proses (berlaku 5 Januari 2026, mencabut Permendikbudristek No. 16 Tahun 2022): istilah resmi RPP dengan 3 komponen minimal (tujuan pembelajaran, langkah pembelajaran memahami-mengaplikasi-merefleksi, dan asesmen).
+  - Permendikdasmen No. 13 Tahun 2025 (terbit 23 Juli 2025): Pembelajaran Mendalam (berkesadaran, bermakna, menggembirakan) & KKA sebagai mapel pilihan bertahap mulai kelas 5 SD, 7 SMP, 10 SMA/SMK.
+  - Kepmendikdasmen No. 127/P/2025: KKA fleksibel termasuk mode unplugged.
+  - Permendikdasmen No. 10 Tahun 2025: 8 Dimensi Profil Lulusan.
+- Kesenjangan adopsi AI guru:
+  - Global (OECD TALIS 2024, rilis Okt 2025): rata-rata 36%; negara dengan pelatihan terstruktur (Singapura, UEA) ~75%.
+  - Nasional (survei BRIN, 3.067 responden): 53%-55,32% pernah memakai AI, namun timpang antar daerah (survei MGMP Ekonomi Mojokerto: 85% dari 68 guru belum pernah memakai AI).
+  - Kedalaman dangkal (Aisyah dkk., 349 guru K-12, data 2025): 72,2% untuk soal asesmen, 69,6% silabus/RPP, hanya 40,1% memeriksa jawaban siswa; guru masa kerja >15 tahun lebih rendah.
+  - Daerah 3T (sintesis riset 2026): ~70% belum mendapat pelatihan koding/AI, hanya 15% percaya diri mengajar.
+  - Survei APJII 2026 (304 lembaga pendidikan): kurangnya tenaga ahli (23,7%) jadi hambatan terbesar.
+- Akses & ekonomi: TA 2024/2025 mencatat 316.167 sekolah terkoneksi internet; pertengahan 2026 target perluasan akses internet ke 16.557 satuan pendidikan. Mayoritas pengguna AI Indonesia (76%-90%, survei 2025-2026) memakai versi gratis -> menguatkan strategi offline-first & Rp0.
+
+## 5. Enam Celah Lapangan Tambahan
+1. Verification Tax: risiko guru menerima mentah halusinasi output AI tanpa verifikasi.
+2. Privasi data siswa & kebersihan akun bersama (logout belajar.id di TV PID kelas).
+3. Kelelahan webinar (webinar fatigue) vs panduan micro-action 5-8 menit.
+4. Celah "bikin dari nol" vs "tinggal ubah" (guru non-IT butuh template HTML tunggal siap flashdisk).
+5. Ketimpangan literasi guru vs siswa & jebakan menuduh siswa lewat detektor AI yang tidak akurat.
+6. Vendor lock-in aplikasi berlangganan & hardware sekolah tua (celah Linux ringan & server lokal offline).
+
+## 6. Referensi Channel YouTube Benchmark
+- Jawa Timur (kandidat & resmi): Aji Sosiologi Channel (@pelulusansmada2012), UPT TIKP DINDIK JATIM (@Rapendik, +-44,2K subs), BBGTK Provinsi Jawa Timur.
+- Nasional: Belajar Era Digital (@BelajarEraDigital, +-716K subs), REFO Indonesia (@REFOIndonesia), Guru Pembelajar Indonesia (@gurupembelajarindo), Dede Ridwan (@dederidwannullah, validasi search tinggi untuk Gemini AI).
+- Global: Technology for Teachers and Students (@techteachersandstudents, +-1,97M subs), New EdTech Classroom (@NewEdTechClassroom, +-224K subs), Ditch That Textbook (@ditchthattextbook, +-21,5K subs), Dan Fitzpatrick (The AI Educator), Amanda Bickerstaff (AI for Education).
+
+## 7. Standar Visual & Teknis Ringkas
+- Palet aktif (lihat docs/10-arnoloka-threads-redesign.md): latar #FAF9F7, permukaan #FFFFFF, garis #E6E2DC, teks #181715, sekunder #66615A, primer terakota #A2582A, sekunder hijau hutan #1C4E29, aksen kuning #FBE112 (hanya dengan teks gelap).
+- Stack tetap zero-npm: Zola + Tailwind Standalone + Vanilla JS + PWA offline-first + GitHub Pages (detail keamanan di docs/07-security-hardening.md).
+- Composer lokal: tools/composer.html (di luar site/, tidak ikut ter-publish).
 
 =========================================
 FILE: docs/01-architecture.md
@@ -196,117 +233,50 @@ FILE: docs/01-architecture.md
 =========================================
 FILE: docs/02-content-schema.md
 =========================================
-# 02 - Skema Konten & Kontrak Data (labkit)
+# 02 - Skema Konten & Kontrak Data (arnoloka + rak labkit)
 
 ## 1. Struktur Folder Konten Zola (site/content/)
-- site/content/guru/       -> Zona A: Otomatisasi RPP Deep Learning & KKA
-- site/content/simulator/  -> Zona B: Lab Virtual Interaktif (Vanilla JS)
-- site/content/file-lab/   -> Zona C: Gudang File Praktik & Troubleshooting
+- site/content/utas/       -> Postingan personal & utas bersambung ala Threads (pemisah: komentar HTML <!-- lanjut -->)
+- site/content/guru/       -> Utilitas kerja guru & literasi regulasi (rak labkit)
+- site/content/simulator/  -> Simulator interaktif siap proyektor & TV PID (rak labkit)
+- site/content/file-lab/   -> Paket offline HTML tunggal, skrip ringan, & cetak A4 (rak labkit)
+- site/content/labkit/     -> Halaman indeks rak /labkit/
+- site/content/tersimpan.md -> Halaman bookmark lokal (localStorage + tombol Bersihkan Semua Data)
+- site/content/tentang.md   -> Profil arnoloka, prinsip privasi, lisensi, & apresiasi tenang
 
-## 2. Standar Frontmatter (TOML untuk Zola)
-Setiap file Markdown aset wajib memiliki metadata konsisten berikut:
-- title       : Judul singkat & jelas
-- description : 1 kalimat masalah yang diselesaikan
-- date        : Format YYYY-MM-DD
-- weight      : Urutan tampil (opsional)
-- taxonomies  :
-  - jenjang   : ["SMK", "SMA", "SMP", "SD"] (pilih yang relevan)
-  - kategori  : ["guru", "simulator", "file-lab"]
-- extra       :
-  - mode      : "plugged" | "unplugged" | "hybrid"
-  - status    : "draft" | "ready" | "published"
-  - version   : "1.0.0"
-  - youtube_id: ID video pendamping (kosongkan jika belum rilis)
-  - download  : Tautan GitHub Releases (jika ada file besar)
-  - software  : Versi kompatibilitas (misal: "Packet Tracer 8.x")
-  - js_module : Nama file JS di static/js/ (khusus halaman simulator)
+## 2. Standar Frontmatter Aset Rak labkit (TOML)
+- title            : Judul singkat & jelas
+- description      : 1 kalimat masalah yang diselesaikan
+- date             : Format YYYY-MM-DD
+- weight           : Urutan tampil (opsional)
+- taxonomies:
+  - jenjang        : ["smk", "sma", "smp", "sd"] (pilih yang relevan)
+  - kategori       : ["guru", "simulator", "file-lab", "jaringan", ...]
+- extra:
+  - pilar          : "tv-pid" | "literasi-regulasi" | "alat-kelas" | "linux-lab"
+  - target_perangkat: ["tv-pid", "proyektor", "cetak-a4", "pc-ram-4gb"]
+  - mode           : "plugged" | "unplugged" | "hybrid" | label tampilan ringkas
+  - status         : "stabil" | "eksperimen" | "arsip"
+  - version        : "1.0.0"
+  - offline_file   : Path/tautan unduhan file HTML tunggal siap flashdisk (jika ada)
+  - video_url      : Tautan YouTube @arnoloka (tampil tipis opsional jika sudah terbit)
+  - video_judul    : Judul singkat video pendamping
+  - js_module      : Nama file JS di site/static/js/ (khusus halaman interaktif)
 
-## 3. Aturan Penamaan File
-- Wajib kebab-case huruf kecil tanpa spasi (contoh: visual-subnetting-ipv4.md).
-- Tidak boleh memakai karakter spesial selain tanda hubung (-).
+## 3. Standar Frontmatter Utas (site/content/utas/YYYY-MM-DD-judul.md)
+- title            : Judul singkat utas
+- description      : Ringkasan 1 kalimat untuk timeline
+- date             : Format YYYY-MM-DD
+- extra:
+  - topik          : "tv-pid" | "regulasi" | "literasi-ai" | "kelas" | "linux" | "jaringan" | "eksperimen" | "catatan"
+  - label_lampiran : Contoh "Rak labkit . Simulator"
+  - judul_lampiran : Judul kartu lampiran tipis
+  - url_lampiran   : Path relatif tanpa slash depan (misal: "simulator/visual-subnetting-ipv4/") agar aman di subpath
+  - video_url      : Opsional (tautan YouTube arnoloka)
+  - video_judul    : Opsional
 
-=========================================
-FILE: docs/03-asset-catalog.md
-=========================================
-# 03 - Katalog 10 Aset Perdana (labkit)
-
-Prinsip: 1 Aset = 2 Output (1 Halaman Web labkit + 1 Video Demo YouTube).
-Urutan eksekusi mengikuti strategi Beachhead (SMK TJKT/Informatika dulu).
-
-## Prioritas 1 - Gelombang Pertama (Quick-Win)
-1. [file-lab] lab-troubleshooting-jaringan-dasar
-   - Isi: 5 file Cisco Packet Tracer (.pkt) kasus error umum + kunci perbaikan.
-   - Target: SMK (TJKT)
-   - Status: draft
-2. [simulator] visual-subnetting-ipv4
-   - Isi: Sandbox pembagian blok IP, konversi biner, dan uji konektivitas host real-time.
-   - Target: SMK (TJKT) & Informatika
-   - Status: draft
-3. [guru] generator-rpp-kka-mode-ganda
-   - Isi: Chained-prompt + contoh output nyata mode Plugged & Unplugged.
-   - Target: SD-SMK (Guru KKA/Informatika)
-   - Status: draft
-
-## Prioritas 2 - Ekspansi Simulator & Guru
-4. [simulator] logic-gate-lab
-   - Isi: Kanvas gerbang logika AND, OR, NOT, XOR + indikator LED untuk proyektor.
-   - Target: SMP, SMA, SMK
-   - Status: draft
-5. [guru] pembuat-lkpd-rubrik-pbl
-   - Isi: Prompt bank pengubah topik materi menjadi LKPD & rubrik skala 1-4.
-   - Target: SD-SMK
-   - Status: draft
-6. [guru] one-click-layout-rpp-rapi
-   - Isi: Template Google Docs + Google Apps Script perapi format hasil AI.
-   - Target: SD-SMK
-   - Status: draft
-
-## Prioritas 3 - Pelengkap Ekosistem
-7. [file-lab] starter-kit-linux-mikrotik-ram-4gb
-   - Isi: Skrip .rsc & bash ringan + panduan optimalisasi emulator.
-   - Target: SMK (TJKT)
-   - Status: draft
-8. [simulator] ai-classification-bias-lab
-   - Isi: Simulasi melatih model mini mengenali pola & memahami bias data.
-   - Target: SMP, SMA
-   - Status: draft
-9. [guru] generator-soal-troubleshooting-anti-contek
-   - Isi: Pembuat variasi soal praktik setara per kelompok siswa.
-   - Target: SMA, SMK
-   - Status: draft
-10. [file-lab] kit-kartu-unplugged-coding-a4
-    - Isi: PDF A4 siap cetak berisi kartu perintah logika, perulangan, & papan main.
-    - Target: SD, SMP (tanpa lab PC)
-    - Status: draft
-
-=========================================
-FILE: docs/04-ui-ux-system.md
-=========================================
-# 04 - Sistem Desain UI/UX (labkit)
-
-## 1. Prinsip Utama
-- Full-Width Web App: Memanfaatkan penuh lebar layar (100% viewport dengan padding nyaman) agar lega saat ditampilkan di proyektor kelas maupun layar laptop/tablet.
-- Light Mode Elegan (Tema Tunggal): Fokus pada keterbacaan tinggi di ruang kelas terang dan proyektor.
-
-## 2. Palet Warna (Tailwind Token)
-- Latar Utama: #F8FAFC (slate-50)
-- Permukaan Kartu: #FFFFFF (white) dengan garis batas tipis #E2E8F0 (slate-200)
-- Teks Utama: #0F172A (slate-900)
-- Teks Sekunder: #475569 (slate-600)
-- Aksen Primer: #1D4ED8 (blue-700) / #2563EB (blue-600) - tegas namun tetap tenang
-- Status Sukses / Valid: #059669 (emerald-600)
-- Status Catatan / Peringatan: #D97706 (amber-600)
-
-## 3. Tipografi
-- Teks & UI: Plus Jakarta Sans atau Inter (fallback: system-ui, sans-serif)
-- Kode, IP, CLI: JetBrains Mono (fallback: ui-monospace, monospace)
-
-## 4. Pola Standar Halaman Aset (Kartu Aset)
-1. Header ringkas (Judul, Jenjang, Masalah yang Diselesaikan)
-2. Area Utama (Simulator Interaktif / Copy-Prompt / Tombol Unduh)
-3. Panduan Pakai 3 Langkah
-4. Video Pendamping YouTube (tautan/embed ringan)
-5. Kotak Apresiasi ({{ sawer() }}) & tautan umpan balik
+## 4. Aturan Penamaan File
+- Wajib kebab-case huruf kecil tanpa spasi atau karakter spesial selain tanda hubung (-).
 
 =========================================
 FILE: docs/05-decisions-adr.md
@@ -336,30 +306,32 @@ FILE: docs/05-decisions-adr.md
 =========================================
 FILE: docs/06-roadmap.md
 =========================================
-# 06 - Roadmap Eksekusi (labkit)
+# 06 - Roadmap Eksekusi (arnoloka + rak labkit)
 
-## Fase 0 - Fondasi Dokumentasi & Arsitektur (Saat Ini)
-- [x] Struktur direktori utama ~/labkit
-- [x] AGENTS.md (22 divisi, anti-slop, anti efek domino, 5 gerbang kerja)
-- [x] docs/00 sampai docs/06 lengkap
-- [x] scripts/bundle-docs.sh dan labkit_docs_bundle.md
-- [x] README.md dan .gitignore
+## Tahap 1 - Bersihkan Rumah & Mode TV PID (Sedang Berjalan)
+- [x] Rebranding arnoloka 3-kolom ala Threads, palet #A2582A / #1C4E29 / #FBE112, & tools/composer.html
+- [x] Fix subpath get_url() untuk url_lampiran, registrasi sw.js, halaman /tersimpan/, & fix bug subnet /28
+- [x] Hapus sementara halaman menggantung lab-troubleshooting-jaringan-dasar
+- [x] Arsipkan dokumen usang ke docs/legacy/ & terbitkan master blueprint + arsitektur YouTube
+- [ ] Aktifkan RSS Feed bawaan Zola (/rss.xml)
+- [ ] Implementasikan filter #topik nyata di beranda (#tv-pid, #regulasi, #literasi-ai, #kelas, #linux, #jaringan)
+- [ ] Tambahkan Mode Lebar / TV PID (data-wide-mode, target sentuh >= 44px-48px) pada halaman /simulator/
 
-## Fase 1 - Kerangka Web Zola + Tailwind + PWA
-- [ ] Inisialisasi site/config.toml dan struktur folder Zola
-- [ ] Setup Tailwind CSS Standalone CLI + palet Light Mode elegan
-- [ ] Buat base.html (full-width layout), beranda Bento Grid, dan shortcode sawer()
-- [ ] Tambahkan manifest.json dan sw.js (strategi cache offline-first)
-- [ ] Setup GitHub Actions untuk deploy otomatis ke GitHub Pages
+## Tahap 2 - Validasi & Pembaruan Alat Guru (1 per 1)
+- [ ] Evaluasi akhir 3 halaman prompt-only lama (rpp-kka, lkpd-pbl, layout-rpp): tandai arsip/opsional atau pensiunkan
+- [ ] Bangun 1 alat pembuka bernilai tinggi yang lolos Tes Pengganti AI (pilih prioritas: ceklis-aman-tv-pid-dan-rpp-2026, mode-kelas-bersih, atau bedah-nilai-remedial)
+- [ ] Rapikan visual & fitur ekspor cetak kartu/CSV pada generator-soal-troubleshooting-anti-contek
+- [ ] Tambahkan plot titik data visual nyata pada ai-classification-bias-lab
 
-## Fase 2 - Eksekusi Vertikal Aset #1 (Hulu ke Hilir)
-- [ ] Buat halaman & materi Aset #1 (Visual Subnetting atau Troubleshooting Jaringan Dasar)
-- [ ] Uji keamanan, aksesibilitas, dan build lokal (zola check / zola build)
-- [ ] Siapkan naskah & rekam video demo YouTube 5-10 menit
+## Tahap 3 - Paket Offline & 3 Video Jembatan
+- [ ] Buat template-media-html-tv-pid (1 file HTML tunggal siap flashdisk tanpa internet)
+- [ ] Tambahkan opsi Unduh Versi Offline (1 file .html) pada simulator utama
+- [ ] Rekam 3 video perdana (5-8 menit): 1 TV PID offline, 1 RPP Permendikdasmen 1/2026, 1 jembatan Linux RAM 4GB
+- [ ] Publikasikan 3 utas pengantar di site/content/utas/ & tautkan URL spesifik di deskripsi video
 
-## Fase 3 - Ekspansi Bertahap (Gelombang 1 -> 3)
-- [ ] Lengkapi 3 aset Prioritas 1 (SMK TJKT & Guru KKA/Informatika)
-- [ ] Lengkapi aset Prioritas 2 & 3 hingga 10 aset utama aktif
+## Tahap 4 - Ritme Organik & URL Bersih
+- [ ] Ritme berkelanjutan: 1 masalah nyata = 1 utas + 1 solusi (jika lolos saringan) + 1 klip 5-8 menit
+- [ ] Rencanakan migrasi ke custom domain atau repo utama galih-arno.github.io agar URL bersih tanpa /labkit/labkit/
 
 =========================================
 FILE: docs/07-security-hardening.md
@@ -450,37 +422,38 @@ Sebuah tugas/aset dianggap SELESAI jika seluruh poin berikut terpenuhi:
 =========================================
 FILE: docs/09-sitemap-and-routing.md
 =========================================
-# 09 - Sitemap, Information Architecture, dan Routing (labkit)
+# 09 - Sitemap, Information Architecture, dan Routing (arnoloka)
 
 ## 1. Prinsip Routing
-- URL pendek, kebab-case, mudah dibaca manusia, dan ramah SEO.
-- Setiap aset memiliki satu halaman tujuan spesifik (landing page alat) agar tautan dari deskripsi video YouTube langsung menuju alat yang dibahas (prinsip 1 Aset = 2 Output).
-- Struktur folder site/content/ langsung mencerminkan URL publik di Zola.
+- URL pendek, kebab-case, dan selalu dirender lewat get_url() agar aman di subpath GitHub Pages (/labkit/).
+- Setiap alat dan file offline memiliki 1 halaman tujuan spesifik untuk tautan deskripsi YouTube & distribusi WA MGMP.
+- Catatan migrasi: rute /labkit/ saat ini menghasilkan /labkit/labkit/ di GitHub Pages hingga pindah ke custom domain atau repo utama.
 
-## 2. Peta Situs (Sitemap)
-- /                                                 -> Beranda (indeks editorial & pengenalan)
-- /guru/                                            -> Indeks Zona A: Ruang Guru
-  - /guru/generator-rpp-kka-mode-ganda/             -> Aset #3: Chained-prompt RPP KKA
-  - /guru/pembuat-lkpd-rubrik-pbl/                  -> Aset #5: LKPD & rubrik skala 1-4
-  - /guru/one-click-layout-rpp-rapi/                -> Aset #6: Perapi format dokumen AI
-  - /guru/generator-soal-troubleshooting-anti-contek/ -> Aset #9: Variasi soal praktik
-- /simulator/                                       -> Indeks Zona B: Simulator Lab Virtual
-  - /simulator/visual-subnetting-ipv4/              -> Aset #2: Simulator subnetting IPv4
-  - /simulator/logic-gate-lab/                      -> Aset #4: Gerbang logika interaktif
-  - /simulator/ai-classification-bias-lab/          -> Aset #8: Simulasi bias data AI
-- /file-lab/                                        -> Indeks Zona C: Gudang File Praktik
-  - /file-lab/lab-troubleshooting-jaringan-dasar/   -> Aset #1: 5 file .pkt error
-  - /file-lab/starter-kit-linux-mikrotik-ram-4gb/   -> Aset #7: Skrip .rsc & bash
-  - /file-lab/kit-kartu-unplugged-coding-a4/        -> Aset #10: PDF A4 siap cetak
-- /jenjang/                                         -> Taksonomi otomatis Zola (smk, sma, smp, sd)
-- /tentang/                                         -> Profil kreator, lisensi, dan etika penggunaan
+## 2. Peta Situs Aktif & Rencana
+- /                                                 -> Timeline Utas personal arnoloka (target filter #tv-pid, #regulasi, #literasi-ai, #kelas, #linux, #jaringan)
+- /utas/<slug>/                                     -> Halaman utas bersambung (1/2, 2/2) + kartu lampiran tipis
+- /labkit/                                          -> Indeks rak alat labkit
+  - /guru/                                          -> Indeks utilitas kerja guru & literasi regulasi
+    - /guru/generator-soal-troubleshooting-anti-contek/ -> [AKTIF] Variasi soal praktik unik (bug /28 sudah diperbaiki)
+    - /guru/bedah-nilai-remedial/                   -> [RENCANA] Olah Excel/CSV lokal -> analisis butir & remedial TP
+    - /guru/mode-kelas-bersih/                      -> [RENCANA] Timer praktik, pengacak kelompok, papan skor tanpa iklan
+    - /guru/ceklis-aman-tv-pid-dan-rpp-2026/        -> [RENCANA] Cheatsheet 1 layar siap cetak/offline
+    - /guru/generator-rpp-kka-mode-ganda/           -> [EVALUASI] Prompt-only lama (opsional/arsip)
+    - /guru/pembuat-lkpd-rubrik-pbl/                -> [EVALUASI] Prompt-only lama (opsional/arsip)
+    - /guru/one-click-layout-rpp-rapi/              -> [EVALUASI] Apps Script lama (opsional/arsip)
+  - /simulator/                                     -> Media interaktif siap proyektor & TV PID
+    - /simulator/visual-subnetting-ipv4/            -> [AKTIF] Target mode lebar & ekspor HTML offline
+    - /simulator/logic-gate-lab/                    -> [AKTIF] Target sentuh besar TV PID
+    - /simulator/ai-classification-bias-lab/        -> [AKTIF] Target tambah plot titik data visual nyata
+  - /file-lab/                                      -> Paket offline & cetak A4 presisi
+    - /file-lab/starter-kit-linux-mikrotik-ram-4gb/ -> [AKTIF] Skrip ringan & panduan server lokal
+    - /file-lab/kit-kartu-unplugged-coding-a4/      -> [AKTIF] Kartu cetak A4 + watermark
+    - /file-lab/template-media-html-tv-pid/         -> [RENCANA] Template HTML tunggal siap flashdisk
+- /tersimpan/                                       -> Bookmark lokal (localStorage + Bersihkan Semua Data)
+- /tentang/                                         -> Profil arnoloka, prinsip privasi, lisensi MIT/CC BY-SA, apresiasi
+- /rss.xml                                          -> [RENCANA] Feed RSS bawaan Zola
 
-## 3. Alur Pengguna (User Flow)
-1. Masuk dari Beranda, pencarian Google, atau tautan deskripsi YouTube.
-2. Membaca ringkasan singkat (masalah yang diselesaikan & kompatibilitas perangkat).
-3. Menggunakan alat utama secara langsung (copy prompt / jalankan simulator / unduh file).
-4. Melihat panduan 3 langkah & video pendamping YouTube jika butuh contoh.
-5. Menemukan kotak apresiasi sukarela (sawer()) di bagian paling bawah setelah alat selesai digunakan.
+Catatan: tools/composer.html berada di luar folder site/ (khusus lokal di laptop, tidak ikut ter-publish).
 
 =========================================
 FILE: docs/10-arnoloka-threads-redesign.md
@@ -515,6 +488,49 @@ FILE: docs/10-arnoloka-threads-redesign.md
 - Tidak ada fitur palsu (tanpa angka like/komentar/repost fiktif).
 - Fitur Tersimpan disimpan lokal di browser (localStorage) dengan tombol bersihkan data.
 - Kotak apresiasi sukarela tidak ditempel mekanis di semua halaman; diletakkan tenang di halaman Tentang atau kaki panel kanan.
+
+=========================================
+FILE: docs/11-youtube-content-architecture.md
+=========================================
+# 11 - Arsitektur Konten YouTube (@arnoloka)
+
+> Terkait: docs/00-master-blueprint-arnoloka.md
+
+## 1. Jembatan Transisi Niche (Linux -> Edukasi)
+Identitas Linux tidak dihapus, melainkan diberi konteks baru: "Linux & Open-Source sebagai penyelamat anggaran dan perangkat sekolah." Audiens lama tetap terlayani, sementara guru baru melihat pembeda unik dibanding channel edukasi lain.
+
+## 2. Empat Pilar Konten & Proporsi
+1. TV PID & Media Interaktif Tanpa Ribet (35%): pintu masuk search traffic 2026 -> korelasi /simulator/ & template HTML tunggal offline.
+2. Literasi AI & Regulasi 2026 Tanpa Salah Kaprah (25%): RPP Permendikdasmen 1/2026, Pembelajaran Mendalam/KKA, privasi siswa & kelemahan detektor AI -> korelasi utas #regulasi, #literasi-ai, & cheatsheet 1 layar.
+3. Alat Kerja Kelas & Lab Deterministik (25%): olah nilai lokal/remedial, mode proyektor bersih tanpa iklan, soal anti-contek, lab virtual -> korelasi /guru/ & /simulator/.
+4. Linux & Open-Source untuk Sekolah Hemat (15%): PC lab RAM 4GB, server konten kelas offline -> korelasi /file-lab/ & utas #linux.
+
+## 3. Anatomi Baku Video 5-8 Menit (Ramah Guru Pemula & Senior)
+- 0:00-0:30: Masalah nyata di kelas (tanpa intro panjang).
+- 0:30-1:30: Peta singkat 1 konsep (bahasa awam tanpa jargon).
+- 1:30-5:30: Demo pelan & jelas (zoom klik penting, kursor & font besar, tempo tenang).
+- 5:30-6:30: Cek aman & batasannya (logout akun, privasi data siswa, uji offline).
+- 6:30-7:30: Penutup & tautan langsung ke 1 halaman alat spesifik di deskripsi/pinned comment.
+
+## 4. Peta 12 Episode Perdana (Ritme 1 Video/Minggu = 3 Bulan)
+| No | Judul Search-First | Pilar | Rute / Output Web Terkait |
+| --- | --- | --- | --- |
+| 1 | Cara Jalankan Kuis & Media Interaktif di TV PID Tanpa Internet (Pakai Flashdisk) | 1 | template-media-html-tv-pid + utas #tv-pid |
+| 2 | Pakai TV PID Bersama? Ini 3 Hal Wajib Sebelum Keluar Kelas (Akun belajar.id) | 1 | ceklis-aman-tv-pid-dan-rpp-2026 (cetak 1 hal) |
+| 3 | Ubah Template Gemini Canvas Jadi File Offline - Tanpa Perlu Bisa Koding | 1 | Panduan + template dasar siap edit |
+| 4 | Beda RPP Lama vs Permendikdasmen No. 1 Tahun 2026 (Penjelasan 6 Menit) | 2 | Ringkasan visual 1 layar + utas #regulasi |
+| 5 | Jangan Asal Tuduh Siswa Pakai AI: Cara Kerja & Kelemahan Detektor AI | 2 | /simulator/ai-classification-bias-lab/ |
+| 6 | Menghidupkan PC Lab RAM 4GB Pakai Linux Ringan untuk Media Ajar | 4 | /file-lab/starter-kit-linux-mikrotik-ram-4gb/ |
+| 7 | Timer & Pengacak Kelompok Proyektor Bersih Tanpa Iklan dan Pop-Up | 3 | /guru/mode-kelas-bersih/ (rencana baru) |
+| 8 | Olah Nilai & Peta Remedial Otomatis di Browser - Data Siswa Tidak Keluar Laptop | 3 | /guru/bedah-nilai-remedial/ (rencana baru) |
+| 9 | Visual Subnetting IPv4 di Layar Sentuh TV PID (Tanpa Hafal Tabel) | 3 | /simulator/visual-subnetting-ipv4/ |
+| 10 | Buat Paket Soal Praktik Beda Angka Tiap Kelompok (Anti-Contek) | 3 | /guru/generator-soal-troubleshooting-anti-contek/ |
+| 11 | KKA Tanpa Komputer? Praktik Kartu Algoritma Cetak A4 untuk SD-SMP | 2 | /file-lab/kit-kartu-unplugged-coding-a4/ |
+| 12 | Bikin Server Konten Kelas Offline Pakai Laptop Bekas Linux (Tanpa Kuota) | 4 | Panduan .sh + utas #linux |
+
+## 5. Indikator Keberhasilan Nyata (Bukan Skor Audit Bot)
+- YouTube: persentase trafik dari YouTube Search & retensi rata-rata di menit ke-3.
+- Website: rasio klik ke halaman alat/unduhan offline & umpan balik nyata guru (adopsi di kelas).
 
 =========================================
 FILE: docs/PROGRESS.md
@@ -564,4 +580,12 @@ Dokumen ini mencatat setiap tonggak selesai, hasil audit, dan langkah berikutnya
 ## Tahap 4A & 4B (Perbaikan Cangkang & Rak labkit)
 - [x] Tahap 4A: Fix `url_lampiran` pakai `get_url()` di `index.html` & `utas_page.html`, fix search di `/labkit/`, registrasi `sw.js` di `base.html`, halaman `/tersimpan/` (`localStorage` + tombol Bersihkan Semua Data), dan `tools/composer.html` lengkap 10 alat.
 - [x] Tahap 4B: Fix bug logika subnet `/28` di `soal-anti-contek.js`, tambah badge metadata `mode` & `jenjang` di `labkit_shelf.html`, serta perbarui `/tentang/` ke profil `arnoloka`.
+- [x] Hapus sementara `lab-troubleshooting-jaringan-dasar` (konten, template, spec, opsi composer) agar fokus menyiapkan tempat tanpa halaman menggantung.
+- [x] Fokus terarah Zona Guru: `site/content/guru/_index.md` diperbarui dengan alur 4 langkah & peringatan privasi AI.
+- [x] Zona Guru Langkah 2: tambah contoh output nyata Plugged & Unplugged di `guru_rpp_kka.html`.
+## Konsolidasi Riset & Master Blueprint arnoloka
+- [x] Dokumen usang (`00-vision-and-scope.md`, `03-asset-catalog.md`, `04-ui-ux-system.md`, serta versi lama `02`, `06`, `09`) diarsipkan ke `docs/legacy/`.
+- [x] Ditambahkan `docs/00-master-blueprint-arnoloka.md` (hasil riset data 2025-2026, saringan Tes Pengganti AI & TV PID, arsitektur flywheel, 6 celah lapangan, benchmark YouTube).
+- [x] Ditambahkan `docs/11-youtube-content-architecture.md` (jembatan Linux -> Edukasi, 4 pilar konten, anatomi 5-8 menit, 12 episode perdana).
+- [x] Diperbarui `docs/02-content-schema.md`, `docs/06-roadmap.md`, `docs/09-sitemap-and-routing.md`, dan `AGENTS.md` bagian 10.
 
