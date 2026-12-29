@@ -506,4 +506,6 @@ Dokumen ini mencatat setiap tonggak selesai, hasil audit, dan langkah berikutnya
 - [ ] Jalankan scripts/bundle-docs.sh untuk memperbarui bundle final Fase 0.
 - [ ] Inisialisasi Git (git init) dan commit pertama Fase 0.
 - [ ] Masuk Fase 1: cek instalasi Zola & Tailwind Standalone CLI di sistem.
+- [x] Aset Gelombang 1 selesai: Visual Subnetting IPv4, Generator RPP KKA Mode Ganda, dan Lab Troubleshooting Jaringan Dasar.
+- [x] Konfigurasi GitHub Pages workflow (.github/workflows/deploy.yml) siap deploy.
 

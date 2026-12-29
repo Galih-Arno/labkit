@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% block title %}{{ page.title }} | {{ config.extra.brand_name }}{% endblock title %}
+{% block content %}
+<article class="w-full px-6 sm:px-10 lg:px-16 py-12 lg:py-16">
+  <header class="max-w-5xl border-b border-lab-line pb-8 mb-10">
+    <div class="flex flex-wrap items-center gap-3 text-[11px] font-mono uppercase tracking-[0.15em] text-lab-muted mb-4">
+      <span>Simulator</span>
+      <span>&middot;</span>
+      <span>SMP / SMA / SMK</span>
+      <span>&middot;</span>
+      <span>Offline-Ready</span>
+    </div>
+    <h1 class="text-3xl sm:text-5xl font-semibold tracking-tight text-lab-ink leading-tight mb-4">
+      {{ page.title }}
+    </h1>
+    <p class="text-base sm:text-lg text-lab-muted leading-relaxed max-w-3xl">
+      {{ page.description }}
+    </p>
+  </header>
+
+  <section class="max-w-5xl grid grid-cols-1 lg:grid-cols-12 gap-8 mb-12">
+    <!-- Kontrol Input & Gerbang -->
+    <div class="lg:col-span-7 space-y-6">
+      <div class="bg-white border border-lab-line p-6">
+        <div class="flex items-center justify-between mb-4">
+          <p class="text-xs font-mono uppercase tracking-[0.15em] text-lab-muted">1. Pilih Gerbang Logika</p>
+          <button id="btn-reset" type="button" class="text-xs font-mono px-3 py-1 border border-lab-line hover:border-lab-ink transition-colors">
+            Reset
+          </button>
+        </div>
+        <div class="grid grid-cols-4 gap-2">
+          <button type="button" data-gate="AND" aria-pressed="true" class="py-2.5 text-sm font-mono font-semibold border border-lab-line transition-colors">AND</button>
+          <button type="button" data-gate="OR" aria-pressed="false" class="py-2.5 text-sm font-mono font-semibold border border-lab-line transition-colors">OR</button>
+          <button type="button" data-gate="NOT" aria-pressed="false" class="py-2.5 text-sm font-mono font-semibold border border-lab-line transition-colors">NOT</button>
+          <button type="button" data-gate="XOR" aria-pressed="false" class="py-2.5 text-sm font-mono font-semibold border border-lab-line transition-colors">XOR</button>
+        </div>
+      </div>
+
+      <div class="bg-white border border-lab-line p-6">
+        <p class="text-xs font-mono uppercase tracking-[0.15em] text-lab-muted mb-4">2. Sakelar Input (Klik untuk Ubah)</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <p class="text-xs font-mono text-lab-muted mb-2">Input A</p>
+            <button id="toggle-a" type="button" aria-pressed="false" class="w-full py-4 border font-mono text-xl font-semibold transition-colors flex items-center justify-center gap-3">
+              <span>A =</span>
+              <span id="val-a">0</span>
+            </button>
+          </div>
+          <div id="wrap-b">
+            <p class="text-xs font-mono text-lab-muted mb-2">Input B</p>
+            <button id="toggle-b" type="button" aria-pressed="false" class="w-full py-4 border font-mono text-xl font-semibold transition-colors flex items-center justify-center gap-3">
+              <span>B =</span>
+              <span id="val-b">0</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white border border-lab-line p-6">
+        <p class="text-xs font-mono uppercase tracking-[0.15em] text-lab-muted mb-2">Ringkasan Gerbang Aktif</p>
+        <div class="flex flex-wrap items-baseline gap-4 mb-2">
+          <span id="active-gate-label" class="text-2xl font-mono font-semibold text-lab-ink">AND</span>
+          <span id="active-expr" class="text-lg font-mono text-lab-muted">Y = A &middot; B</span>
+        </div>
+        <p id="active-desc" class="text-sm text-lab-muted leading-relaxed"></p>
+      </div>
+    </div>
+
+    <!-- Output LED & Tabel Kebenaran -->
+    <div class="lg:col-span-5 space-y-6">
+      <div class="bg-white border border-lab-line p-6 flex flex-col items-center justify-center text-center">
+        <p class="text-xs font-mono uppercase tracking-[0.15em] text-lab-muted mb-4">Indikator LED Output (Y)</p>
+        <div id="led-circle" class="w-28 h-28 rounded-full border-2 flex items-center justify-center font-mono text-4xl font-semibold transition-colors">
+          <span id="led-text">0</span>
+        </div>
+        <p id="led-sub" class="text-sm font-mono mt-4 text-lab-ink">LOW (Mati)</p>
+      </div>
+
+      <div class="bg-white border border-lab-line overflow-hidden">
+        <div class="px-4 py-3 border-b border-lab-line">
+          <p class="text-xs font-mono uppercase tracking-[0.15em] text-lab-muted">Tabel Kebenaran (Baris Aktif Tersorot)</p>
+        </div>
+        <table class="w-full text-left text-sm">
+          <thead>
+            <tr class="text-xs font-mono uppercase text-lab-muted bg-[#F6F6F3]">
+              <th class="py-2.5 px-4">A</th>
+              <th id="th-b" class="py-2.5 px-4">B</th>
+              <th class="py-2.5 px-4">Y</th>
+            </tr>
+          </thead>
+          <tbody id="truth-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="max-w-5xl border-t border-lab-line pt-8 mb-8">
+    <h2 class="text-xl font-semibold text-lab-ink mb-3">Panduan Pakai 3 Langkah di Kelas</h2>
+    <ol class="list-decimal list-inside space-y-2 text-sm text-lab-muted leading-relaxed">
+      <li>Pilih gerbang logika (<strong class="text-lab-ink">AND</strong>, <strong class="text-lab-ink">OR</strong>, <strong class="text-lab-ink">NOT</strong>, atau <strong class="text-lab-ink">XOR</strong>) sesuai materi yang sedang dibahas.</li>
+      <li>Ajak siswa menebak nilai output <strong class="text-lab-ink">Y</strong> sebelum menekan sakelar Input A atau B.</li>
+      <li>Gunakan sorotan baris pada tabel kebenaran di proyektor untuk mengonfirmasi jawaban siswa secara visual.</li>
+    </ol>
+  </section>
+
+  <div class="max-w-5xl">
+    {% include "shortcodes/sawer.html" %}
+  </div>
+</article>
+
+<script src="{{ get_url(path='js/logic-gate.js') }}" defer></script>
+{% endblock content %}
