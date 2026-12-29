@@ -2,9 +2,10 @@
   "name": "labkit - Ekosistem Edukasi Terbuka",
   "short_name": "labkit",
   "description": "Simulasi Lab Virtual, Otomatisasi Kerja Guru, dan Gudang File Praktik.",
-  "start_url": "/",
+  "start_url": "/labkit/",
   "display": "standalone",
   "background_color": "#F8FAFC",
   "theme_color": "#1D4ED8",
-  "lang": "id"
+  "lang": "id",
+  "scope": "/labkit/"
 }

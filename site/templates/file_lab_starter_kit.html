@@ -38,7 +38,8 @@
         <p class="text-sm text-lab-muted mb-3">
           Mencakup identitas router, IP LAN (<span class="font-mono">ether2</span>), DHCP Client WAN (<span class="font-mono">ether1</span>), DHCP Server LAN, NAT Masquerade, dan firewall dasar.
         </p>
-        <pre class="bg-[#F6F6F3] border border-lab-line p-4 text-xs font-mono text-lab-ink overflow-x-auto leading-relaxed"># labkit - Starter Kit MikroTik RouterOS v7 (Lab Only)
+        <div class="flex justify-end mb-2"><button type="button" data-labkit-copy="code-mikrotik" class="text-xs font-mono font-semibold px-3 py-1.5 bg-[#161614] text-white hover:opacity-90">Salin Skrip .rsc</button></div>
+        <pre id="code-mikrotik" class="bg-[#F6F6F3] border border-lab-line p-4 text-xs font-mono text-lab-ink overflow-x-auto leading-relaxed"># labkit - Starter Kit MikroTik RouterOS v7 (Lab Only)
 /system identity set name=R1-LAB-SMK
 
 # WAN via DHCP Client (ether1)
@@ -75,12 +76,13 @@
         <p class="text-sm text-lab-muted mb-3">
           Skrip ringan untuk menyiapkan VM Ubuntu/Debian Server (RAM 512MB&ndash;1GB di VirtualBox/QEMU): update repositori, pasang SSH &amp; UFW firewall dasar.
         </p>
-        <pre class="bg-[#F6F6F3] border border-lab-line p-4 text-xs font-mono text-lab-ink overflow-x-auto leading-relaxed">#!/usr/bin/env bash
+        <div class="flex justify-end mb-2"><button type="button" data-labkit-copy="code-linux" class="text-xs font-mono font-semibold px-3 py-1.5 bg-[#161614] text-white hover:opacity-90">Salin Skrip .sh</button></div>
+        <pre id="code-linux" class="bg-[#F6F6F3] border border-lab-line p-4 text-xs font-mono text-lab-ink overflow-x-auto leading-relaxed">#!/usr/bin/env bash
 # labkit - Starter Kit Linux Server Ringan (Jalankan di VM/Lab)
 set -euo pipefail
 
 echo "[INFO] Memperbarui daftar paket..."
-sudo apt update && sudo apt upgrade -y
+sudo apt update  # Jalankan 'sudo apt upgrade -y' hanya jika kuota lab memadai
 
 echo "[INFO] Memasang paket jaringan dasar dan firewall..."
 sudo apt install -y openssh-server ufw iputils-ping curl

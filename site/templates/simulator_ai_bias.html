@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+{% block title %}{{ page.title }} | {{ config.extra.brand_name }}{% endblock title %}
+{% block content %}
+<article class="w-full px-6 sm:px-10 lg:px-16 py-12 lg:py-16">
+  <header class="max-w-5xl border-b border-lab-line pb-8 mb-10">
+    <div class="flex flex-wrap items-center gap-3 text-[11px] font-mono uppercase tracking-[0.15em] text-lab-muted mb-4">
+      <span>Simulator</span>
+      <span>&middot;</span>
+      <span>SMP / SMA / SMK</span>
+      <span>&middot;</span>
+      <span>Offline-Ready</span>
+    </div>
+    <h1 class="text-3xl sm:text-5xl font-semibold tracking-tight text-lab-ink leading-tight mb-4">
+      {{ page.title }}
+    </h1>
+    <p class="text-base sm:text-lg text-lab-muted leading-relaxed max-w-3xl">
+      {{ page.description }}
+    </p>
+  </header>
+
+  <section class="max-w-5xl grid grid-cols-1 lg:grid-cols-12 gap-8 mb-12">
+    <!-- Data Latih (Training Data) -->
+    <div class="lg:col-span-7 space-y-6">
+      <div class="bg-white border border-lab-line p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <p class="text-xs font-mono uppercase tracking-[0.15em] text-lab-muted">1. Atur Komposisi Data Latih</p>
+          <button id="btn-reset" type="button" class="text-xs font-mono px-3 py-1 border border-lab-line hover:border-lab-ink transition-colors">
+            Reset
+          </button>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          <button id="preset-balanced" type="button" class="text-xs font-mono px-3 py-1.5 bg-[#F6F6F3] border border-lab-line hover:border-lab-ink transition-colors">
+            Preset: Data Seimbang (10 vs 10)
+          </button>
+          <button id="preset-biased" type="button" class="text-xs font-mono px-3 py-1.5 bg-[#F6F6F3] border border-lab-line hover:border-lab-ink transition-colors">
+            Preset: Data Bias (18 vs 2)
+          </button>
+        </div>
+
+        <div class="space-y-4">
+          <div>
+            <div class="flex justify-between text-sm mb-1">
+              <label for="slider-a" class="font-medium text-lab-ink">Kelas A: Biru / Segitiga</label>
+              <span class="font-mono text-lab-ink"><span id="val-a">10</span> sampel</span>
+            </div>
+            <input id="slider-a" type="range" min="0" max="20" value="10" class="w-full accent-blue-700">
+          </div>
+
+          <div>
+            <div class="flex justify-between text-sm mb-1">
+              <label for="slider-b" class="font-medium text-lab-ink">Kelas B: Merah / Lingkaran</label>
+              <span class="font-mono text-lab-ink"><span id="val-b">10</span> sampel</span>
+            </div>
+            <input id="slider-b" type="range" min="0" max="20" value="10" class="w-full accent-red-700">
+          </div>
+        </div>
+
+        <div class="pt-2 border-t border-lab-line">
+          <div class="flex justify-between text-xs font-mono text-lab-muted mb-2">
+            <span>Biru: <strong id="pct-a" class="text-lab-ink">50%</strong></span>
+            <span>Total: <strong id="total-samples" class="text-lab-ink">20</strong> sampel</span>
+            <span>Merah: <strong id="pct-b" class="text-lab-ink">50%</strong></span>
+          </div>
+          <div class="w-full h-4 flex overflow-hidden border border-lab-line bg-[#F6F6F3]">
+            <div id="bar-a" class="h-full bg-blue-700 transition-all" style="width: 50%"></div>
+            <div id="bar-b" class="h-full bg-red-700 transition-all" style="width: 50%"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white border border-lab-line p-6">
+        <p class="text-xs font-mono uppercase tracking-[0.15em] text-lab-muted mb-4">2. Pilih Item Uji Baru</p>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          <button type="button" data-item="blue" aria-pressed="false" class="py-3 px-3 border border-lab-line font-mono text-xs font-semibold transition-colors">
+            Ciri Biru
+          </button>
+          <button type="button" data-item="mixed" aria-pressed="true" class="py-3 px-3 border border-lab-line font-mono text-xs font-semibold transition-colors">
+            Campuran / Ambigu
+          </button>
+          <button type="button" data-item="red" aria-pressed="false" class="py-3 px-3 border border-lab-line font-mono text-xs font-semibold transition-colors">
+            Ciri Merah
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hasil Prediksi AI -->
+    <div class="lg:col-span-5">
+      <div id="pred-box" class="bg-white border-2 border-lab-line p-6 h-full flex flex-col justify-between space-y-6">
+        <div>
+          <p class="text-xs font-mono uppercase tracking-[0.15em] text-lab-muted mb-3">Hasil Prediksi Model AI</p>
+          <p id="pred-label" class="text-2xl font-semibold text-lab-ink mb-2">Ragu-Ragu (50% / 50%)</p>
+          <div class="flex items-baseline gap-2">
+            <span class="text-xs font-mono uppercase text-lab-muted">Keyakinan (Confidence):</span>
+            <span id="pred-conf" class="text-xl font-mono font-semibold text-lab-ink">50%</span>
+          </div>
+        </div>
+
+        <div class="bg-[#F6F6F3] border border-lab-line p-4">
+          <p class="text-[11px] font-mono uppercase tracking-[0.15em] text-lab-muted mb-1">Penjelasan Otomatis</p>
+          <p id="pred-reason" class="text-sm text-lab-ink leading-relaxed"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="max-w-5xl border-t border-lab-line pt-8 mb-8">
+    <h2 class="text-xl font-semibold text-lab-ink mb-3">Panduan Diskusi 3 Langkah di Kelas</h2>
+    <ol class="list-decimal list-inside space-y-2 text-sm text-lab-muted leading-relaxed">
+      <li>Klik <strong class="text-lab-ink">Preset: Data Seimbang</strong> saat item <strong class="text-lab-ink">Campuran / Ambigu</strong> dipilih, dan perhatikan keyakinan AI (50%/50%).</li>
+      <li>Ubah ke <strong class="text-lab-ink">Preset: Data Bias (18 vs 2)</strong> &mdash; ajak siswa melihat bagaimana prediksi AI langsung berat ke kelas Biru meski itemnya tetap sama.</li>
+      <li>Simpulkan bersama siswa: <em>AI bukan makhluk ajaib; kualitas keputusannya sangat bergantung pada keseimbangan data yang diberikan manusia.</em></li>
+    </ol>
+  </section>
+
+  <div class="max-w-5xl">
+    {% include "shortcodes/sawer.html" %}
+  </div>
+</article>
+
+<script src="{{ get_url(path='js/ai-bias.js') }}" defer></script>
+{% endblock content %}

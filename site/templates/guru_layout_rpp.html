@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+{% block title %}{{ page.title }} | {{ config.extra.brand_name }}{% endblock title %}
+{% block content %}
+<article class="w-full px-6 sm:px-10 lg:px-16 py-12 lg:py-16">
+  <header class="max-w-5xl border-b border-lab-line pb-8 mb-10">
+    <div class="flex flex-wrap items-center gap-3 text-[11px] font-mono uppercase tracking-[0.15em] text-lab-muted mb-4">
+      <span>Ruang Guru</span>
+      <span>&middot;</span>
+      <span>SD / SMP / SMA / SMK</span>
+      <span>&middot;</span>
+      <span>Google Docs + Apps Script</span>
+    </div>
+    <h1 class="text-3xl sm:text-5xl font-semibold tracking-tight text-lab-ink leading-tight mb-4">
+      {{ page.title }}
+    </h1>
+    <p class="text-base sm:text-lg text-lab-muted leading-relaxed max-w-3xl">
+      {{ page.description }}
+    </p>
+  </header>
+
+  <section class="max-w-5xl space-y-6 mb-12">
+    <div class="bg-[#F6F6F3] border border-lab-line p-5 text-sm text-lab-muted leading-relaxed">
+      <strong class="text-lab-ink">Audit Keamanan &amp; Izin Minimal:</strong>
+      Skrip di bawah menggunakan anotasi <code class="font-mono text-lab-ink">@OnlyCurrentDoc</code> sehingga Google hanya meminta izin pada <strong>1 dokumen yang sedang Anda buka</strong>. Tidak ada akses ke folder Drive lain, Gmail, maupun pengiriman data keluar. Kode sumber 100% terbuka untuk Anda periksa sebelum dijalankan.
+    </div>
+
+    <!-- Modul 1: Kode Google Apps Script -->
+    <details open class="bg-white border border-lab-line group">
+      <summary class="px-6 py-4 cursor-pointer flex items-center justify-between gap-4 list-none font-semibold text-lab-ink hover:bg-[#F6F6F3] transition-colors">
+        <span class="flex flex-wrap items-center gap-3">
+          <span class="text-xs font-mono uppercase px-2 py-0.5 border border-lab-line text-lab-muted">Kode 01</span>
+          <span>Google Apps Script &mdash; Rapikan RPP Satu Klik (.gs)</span>
+        </span>
+        <span class="text-xs font-mono text-lab-muted group-open:hidden">Buka +</span>
+        <span class="text-xs font-mono text-lab-muted hidden group-open:inline">Tutup &minus;</span>
+      </summary>
+      <div class="px-6 pb-6 border-t border-lab-line pt-4">
+        <p class="text-sm text-lab-muted mb-3">
+          Salin seluruh kode di bawah, lalu tempel ke menu <strong class="text-lab-ink">Extensions &rarr; Apps Script</strong> di Google Docs Anda.
+        </p>
+        <div class="flex justify-end mb-2"><button type="button" data-labkit-copy="code-gas" class="text-xs font-mono font-semibold px-3 py-1.5 bg-[#161614] text-white hover:opacity-90">Salin Kode Apps Script</button></div>
+        <pre id="code-gas" class="bg-[#F6F6F3] border border-lab-line p-4 text-xs font-mono text-lab-ink overflow-x-auto leading-relaxed">/** @OnlyCurrentDoc */
+// labkit - One-Click Layout RPP Rapi (A4, Margin 2 cm, Markdown Cleanup)
+// Lisensi: MIT License | Sumber resmi: labkit
+
+function onOpen() {
+  DocumentApp.getUi()
+    .createMenu("labkit")
+    .addItem("Rapikan RPP Sekarang", "rapikanRPP")
+    .addToUi();
+}
+
+function rapikanRPP() {
+  var doc = DocumentApp.getActiveDocument();
+  var body = doc.getBody();
+
+  // 1. Ukuran kertas A4 (595.28 x 841.89 pt) & margin 2 cm (56.69 pt)
+  body.setPageWidth(595.28);
+  body.setPageHeight(841.89);
+  body.setMarginTop(56.69);
+  body.setMarginBottom(56.69);
+  body.setMarginLeft(56.69);
+  body.setMarginRight(56.69);
+
+  // 2. Rapikan paragraf & konversi heading Markdown (#, ##, ###)
+  var paragraphs = body.getParagraphs();
+  for (var i = 0; i < paragraphs.length; i++) {
+    var p = paragraphs[i];
+    var text = p.getText();
+    if (!text || text.trim() === "") continue;
+
+    p.setLineSpacing(1.15);
+    p.setSpacingAfter(4);
+    p.editAsText().setFontFamily("Arial");
+
+    if (text.indexOf("### ") === 0) {
+      p.setText(text.substring(4));
+      p.setHeading(DocumentApp.ParagraphHeading.HEADING3);
+    } else if (text.indexOf("## ") === 0) {
+      p.setText(text.substring(3));
+      p.setHeading(DocumentApp.ParagraphHeading.HEADING2);
+    } else if (text.indexOf("# ") === 0) {
+      p.setText(text.substring(2));
+      p.setHeading(DocumentApp.ParagraphHeading.HEADING1);
+    } else {
+      p.setHeading(DocumentApp.ParagraphHeading.NORMAL);
+      p.editAsText().setFontSize(11);
+    }
+
+    // 3. Bersihkan simbol tebal Markdown (**teks**)
+    var cleanText = p.getText();
+    if (cleanText.indexOf("**") !== -1) {
+      p.setText(cleanText.replace(/\*\*/g, ""));
+    }
+  }
+
+  DocumentApp.getUi().alert("Selesai! Tata letak A4 dan heading dokumen sudah dirapikan.");
+}</pre>
+      </div>
+    </details>
+
+    <!-- Modul 2: Checklist Pemeriksaan Sebelum Cetak -->
+    <details class="bg-white border border-lab-line group">
+      <summary class="px-6 py-4 cursor-pointer flex items-center justify-between gap-4 list-none font-semibold text-lab-ink hover:bg-[#F6F6F3] transition-colors">
+        <span class="flex flex-wrap items-center gap-3">
+          <span class="text-xs font-mono uppercase px-2 py-0.5 border border-lab-line text-lab-muted">Cek 02</span>
+          <span>Checklist Sebelum Cetak / Ekspor PDF</span>
+        </span>
+        <span class="text-xs font-mono text-lab-muted group-open:hidden">Buka +</span>
+        <span class="text-xs font-mono text-lab-muted hidden group-open:inline">Tutup &minus;</span>
+      </summary>
+      <div class="px-6 pb-6 border-t border-lab-line pt-4">
+        <ul class="list-disc list-inside space-y-2 text-sm text-lab-muted leading-relaxed">
+          <li>Pastikan tidak ada data pribadi siswa sensitif (NISN, alamat, nomor HP) yang ikut tersalin dari AI publik.</li>
+          <li>Cek kembali judul sekolah, nama guru, alokasi waktu, dan tahun ajaran di bagian awal dokumen.</li>
+          <li>Jika ada tabel hasil AI, sesuaikan lebar kolom secara singkat lewat menu <strong class="text-lab-ink">Format &rarr; Table</strong> sebelum menekan cetak.</li>
+        </ul>
+      </div>
+    </details>
+  </section>
+
+  <section class="max-w-5xl border-t border-lab-line pt-8 mb-8">
+    <h2 class="text-xl font-semibold text-lab-ink mb-3">Panduan Pemasangan 3 Langkah</h2>
+    <ol class="list-decimal list-inside space-y-2 text-sm text-lab-muted leading-relaxed">
+      <li>Buka dokumen Google Docs Anda yang berisi hasil <em>copy-paste</em> RPP / Modul Ajar dari AI.</li>
+      <li>Klik menu <strong class="text-lab-ink">Extensions &rarr; Apps Script</strong>, hapus kode bawaan, tempel kode di atas, lalu klik tombol <strong>Save</strong>.</li>
+      <li>Kembali ke Google Docs, muat ulang halaman (<em>refresh</em>), lalu klik menu <strong class="text-lab-ink">labkit &rarr; Rapikan RPP Sekarang</strong>.</li>
+    </ol>
+  </section>
+
+  <div class="max-w-5xl">
+    {% include "shortcodes/sawer.html" %}
+  </div>
+</article>
+{% endblock content %}
