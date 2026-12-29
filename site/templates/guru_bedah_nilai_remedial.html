@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+{% block title %}{{ page.title }} | {{ config.extra.brand_name }}{% endblock title %}
+{% block content %}
+<article class="w-full px-5 sm:px-8 py-8 sm:py-10 space-y-6">
+  <header class="border-b border-arno-line pb-6 flex flex-wrap items-start justify-between gap-4 print:hidden">
+    <div class="space-y-2 max-w-2xl">
+      <div class="flex flex-wrap items-center gap-2 text-[11px] font-mono uppercase tracking-wider text-arno-muted">
+        <span class="px-2 py-0.5 rounded-full bg-arno-sun/70 text-arno-ink font-semibold">Ruang Guru</span>
+        <span>&middot;</span>
+        <span>100% Lokal &amp; Offline</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-arno-ink leading-tight">
+        {{ page.title }}
+      </h1>
+      <p class="text-sm text-arno-muted leading-relaxed">
+        {{ page.description }}
+      </p>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2">
+      <button type="button" data-labkit-print
+        class="min-h-[44px] px-4 py-2 rounded-full bg-arno-forest text-white text-xs font-semibold hover:bg-arno-forest-dark transition-colors cursor-pointer">
+        Cetak / PDF
+      </button>
+    </div>
+  </header>
+
+  <!-- Area Input (disembunyikan saat dicetak) -->
+  <section class="rounded-2xl border border-arno-line bg-arno-bg/50 p-5 sm:p-6 space-y-4 print:hidden">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <p class="text-xs text-arno-muted">
+        Tempel 2 kolom dari Excel / Google Sheets (<strong>Nama/Absen</strong> &amp; <strong>Nilai</strong>) atau format CSV. Data tidak dikirim ke server mana pun.
+      </p>
+      <label class="inline-flex items-center gap-2 text-xs font-mono text-arno-ink">
+        KKTP / Batas Tuntas
+        <input id="bnr-kktp" type="number" min="0" max="100" value="75"
+          class="w-16 min-h-[40px] px-2 rounded-lg border border-arno-line bg-arno-surface text-center font-semibold">
+      </label>
+    </div>
+
+    <textarea id="bnr-input" rows="8" placeholder="Contoh (salin langsung dari Excel atau CSV):&#10;Absen 01	84&#10;Absen 02	68&#10;Absen 03	92"
+      class="w-full rounded-xl border border-arno-line bg-arno-surface p-3.5 font-mono text-xs sm:text-sm text-arno-ink focus:outline-none focus:border-arno-forest"></textarea>
+
+    <div class="flex flex-wrap items-center gap-2">
+      <button id="bnr-process" type="button"
+        class="min-h-[44px] px-6 rounded-full bg-arno-terra text-white text-sm font-semibold hover:bg-arno-terra-dark cursor-pointer">
+        Proses Nilai
+      </button>
+      <button id="bnr-sample" type="button"
+        class="min-h-[44px] px-4 rounded-full border border-arno-line bg-arno-surface text-xs font-semibold text-arno-ink hover:border-arno-forest cursor-pointer">
+        Muat Data Contoh
+      </button>
+      <button id="bnr-copy" type="button"
+        class="min-h-[44px] px-4 rounded-full border border-arno-line bg-arno-surface text-xs font-semibold text-arno-ink hover:border-arno-forest cursor-pointer">
+        Salin Ringkasan
+      </button>
+      <button id="bnr-clear" type="button"
+        class="min-h-[44px] px-4 rounded-full border border-arno-line bg-arno-surface text-xs font-semibold text-arno-muted hover:text-arno-terra cursor-pointer">
+        Bersihkan
+      </button>
+    </div>
+
+    <p id="bnr-msg" class="text-xs font-mono text-arno-muted min-h-[1rem]"></p>
+  </section>
+
+  <!-- Area Hasil Analisis -->
+  <div id="bnr-results" class="hidden space-y-6">
+    <section class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+      <div class="rounded-xl border border-arno-line bg-arno-surface p-3.5">
+        <p class="text-[11px] font-mono text-arno-muted">Siswa</p>
+        <p id="bnr-stat-count" class="text-2xl font-bold font-mono text-arno-ink mt-1">-</p>
+      </div>
+      <div class="rounded-xl border border-arno-line bg-arno-surface p-3.5">
+        <p class="text-[11px] font-mono text-arno-muted">Rata-rata</p>
+        <p id="bnr-stat-avg" class="text-2xl font-bold font-mono text-arno-ink mt-1">-</p>
+      </div>
+      <div class="rounded-xl border border-arno-line bg-arno-surface p-3.5">
+        <p class="text-[11px] font-mono text-arno-muted">Median</p>
+        <p id="bnr-stat-med" class="text-2xl font-bold font-mono text-arno-ink mt-1">-</p>
+      </div>
+      <div class="rounded-xl border border-arno-line bg-arno-surface p-3.5">
+        <p class="text-[11px] font-mono text-arno-muted">Min / Maks</p>
+        <p id="bnr-stat-minmax" class="text-xl font-bold font-mono text-arno-ink mt-1">-</p>
+      </div>
+      <div class="rounded-xl border border-arno-line bg-arno-surface p-3.5">
+        <p class="text-[11px] font-mono text-arno-forest">Tuntas</p>
+        <p id="bnr-stat-pass" class="text-xl font-bold font-mono text-arno-forest mt-1">-</p>
+      </div>
+      <div class="rounded-xl border border-arno-line bg-arno-surface p-3.5">
+        <p class="text-[11px] font-mono text-arno-terra">Remedial</p>
+        <p id="bnr-stat-rem" class="text-2xl font-bold font-mono text-arno-terra mt-1">-</p>
+      </div>
+    </section>
+
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div class="rounded-2xl border border-arno-line bg-arno-surface p-5 space-y-4">
+        <h2 class="text-sm font-bold text-arno-ink">Distribusi Rentang Nilai</h2>
+        <div id="bnr-dist" class="space-y-3"></div>
+      </div>
+
+      <div class="rounded-2xl border border-arno-line bg-arno-surface p-5 space-y-3">
+        <h2 id="bnr-rem-title" class="text-sm font-bold text-arno-ink">Daftar Wajib Remedial</h2>
+        <p id="bnr-rem-empty" class="hidden text-xs text-arno-forest py-4">Semua siswa sudah mencapai KKTP.</p>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="text-[11px] font-mono uppercase text-arno-muted">
+                <th class="pb-2 pr-3">#</th>
+                <th class="pb-2 pr-3">Nama / Absen</th>
+                <th class="pb-2 pr-3 text-right">Nilai</th>
+                <th class="pb-2 text-right">Kurang</th>
+              </tr>
+            </thead>
+            <tbody id="bnr-rem-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-arno-muted pt-2 border-t border-arno-line">
+    <span>{{ config.extra.brand_name }} &middot; rak {{ config.extra.shelf_name | default(value="labkit") }}</span>
+    <span>{{ page.permalink }}</span>
+  </footer>
+</article>
+
+<script src="{{ get_url(path='js/bedah-nilai-remedial.js') }}" defer></script>
+{% endblock content %}

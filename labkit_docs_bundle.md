@@ -589,4 +589,7 @@ Dokumen ini mencatat setiap tonggak selesai, hasil audit, dan langkah berikutnya
 - [x] Ditambahkan `docs/11-youtube-content-architecture.md` (jembatan Linux -> Edukasi, 4 pilar konten, anatomi 5-8 menit, 12 episode perdana).
 - [x] Diperbarui `docs/02-content-schema.md`, `docs/06-roadmap.md`, `docs/09-sitemap-and-routing.md`, dan `AGENTS.md` bagian 10.
 - [x] Tahap 1 selesai: RSS Feed `/rss.xml`, filter `#topik` nyata (`?topik=` + chip bar di beranda), dan Mode Lebar / TV PID di ketiga template simulator.
+- [x] Tahap 2 Langkah 1: Spec SDD & halaman `ceklis-aman-tv-pid-dan-rpp-2026` (siap cetak A4, zero JS tambahan, offline-ready).
+- [x] Tahap 2 Langkah 2: Spec SDD & halaman `mode-kelas-bersih` (timer praktik, papan skor, pengacak kelompok lokal, zero-ad, TV PID ready).
+- [x] Tahap 2 Langkah 3: Spec SDD & halaman `bedah-nilai-remedial` (paste Excel/CSV lokal, statistik KKTP, distribusi nilai, daftar remedial, tanpa kirim data keluar).
 

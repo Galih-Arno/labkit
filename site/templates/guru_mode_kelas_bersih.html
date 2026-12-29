@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+{% block title %}{{ page.title }} | {{ config.extra.brand_name }}{% endblock title %}
+{% block content %}
+<article class="w-full px-5 sm:px-8 py-8 sm:py-10 space-y-8">
+  <header class="border-b border-arno-line pb-6 flex flex-wrap items-start justify-between gap-4">
+    <div class="space-y-2 max-w-2xl">
+      <div class="flex flex-wrap items-center gap-2 text-[11px] font-mono uppercase tracking-wider text-arno-muted">
+        <span class="px-2 py-0.5 rounded-full bg-arno-sun/70 text-arno-ink font-semibold">Ruang Guru</span>
+        <span>&middot;</span>
+        <span>Live Kelas &middot; Bebas Iklan</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-arno-ink leading-tight">
+        {{ page.title }}
+      </h1>
+      <p class="text-sm text-arno-muted leading-relaxed">
+        {{ page.description }}
+      </p>
+    </div>
+
+    <button type="button" data-wide-toggle aria-pressed="false"
+      class="arno-tv-btn inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-arno-line bg-arno-bg text-arno-ink hover:border-arno-forest hover:text-arno-forest font-mono text-xs font-semibold transition-colors cursor-pointer">
+      Mode TV PID / Lebar
+    </button>
+  </header>
+
+  <!-- 1. Timer Rotasi Praktik -->
+  <section class="rounded-2xl border border-arno-line bg-arno-bg/50 p-5 sm:p-6 space-y-5">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <div>
+        <p class="text-[11px] font-mono uppercase tracking-wider text-arno-terra">Alat 1 &middot; Proyektor</p>
+        <h2 class="text-lg font-bold text-arno-ink">Timer Rotasi Praktik</h2>
+      </div>
+      <p id="mkb-timer-status" class="text-xs font-mono text-arno-muted">Siap (10 menit)</p>
+    </div>
+
+    <div id="mkb-timer-display" class="text-center font-mono font-bold tracking-tight text-arno-ink text-6xl sm:text-7xl lg:text-8xl py-4 tabular-nums">
+      10:00
+    </div>
+
+    <div class="flex flex-wrap items-center justify-center gap-2">
+      <button type="button" data-mkb-preset="5" class="min-h-[44px] px-4 rounded-full border border-arno-line bg-arno-surface text-xs font-mono font-semibold text-arno-ink hover:border-arno-forest cursor-pointer">5 mnt</button>
+      <button type="button" data-mkb-preset="10" class="min-h-[44px] px-4 rounded-full border border-arno-line bg-arno-surface text-xs font-mono font-semibold text-arno-ink hover:border-arno-forest cursor-pointer">10 mnt</button>
+      <button type="button" data-mkb-preset="15" class="min-h-[44px] px-4 rounded-full border border-arno-line bg-arno-surface text-xs font-mono font-semibold text-arno-ink hover:border-arno-forest cursor-pointer">15 mnt</button>
+      <button type="button" data-mkb-preset="25" class="min-h-[44px] px-4 rounded-full border border-arno-line bg-arno-surface text-xs font-mono font-semibold text-arno-ink hover:border-arno-forest cursor-pointer">25 mnt</button>
+      <button type="button" data-mkb-preset="45" class="min-h-[44px] px-4 rounded-full border border-arno-line bg-arno-surface text-xs font-mono font-semibold text-arno-ink hover:border-arno-forest cursor-pointer">45 mnt</button>
+      <label class="inline-flex items-center gap-1.5 text-xs font-mono text-arno-muted ml-2">
+        Kustom
+        <input id="mkb-timer-custom" type="number" min="1" max="180" value="10"
+          class="w-16 min-h-[44px] px-2 rounded-lg border border-arno-line bg-arno-surface text-arno-ink text-center">
+      </label>
+    </div>
+
+    <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
+      <button id="mkb-timer-start" type="button"
+        class="min-h-[44px] px-7 rounded-full bg-arno-forest text-white text-sm font-semibold hover:bg-arno-forest-dark transition-colors cursor-pointer">
+        Mulai
+      </button>
+      <button id="mkb-timer-reset" type="button"
+        class="min-h-[44px] px-6 rounded-full border border-arno-line bg-arno-surface text-sm font-semibold text-arno-ink hover:border-arno-terra cursor-pointer">
+        Reset
+      </button>
+      <label class="inline-flex items-center gap-2 text-xs text-arno-muted cursor-pointer ml-2">
+        <input id="mkb-timer-sound" type="checkbox" checked class="h-4 w-4 accent-arno-forest">
+        Bel lembut saat habis
+      </label>
+    </div>
+  </section>
+
+  <!-- 2. Papan Skor Kelompok -->
+  <section class="rounded-2xl border border-arno-line bg-arno-surface p-5 sm:p-6 space-y-4">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <div>
+        <p class="text-[11px] font-mono uppercase tracking-wider text-arno-forest">Alat 2 &middot; Kuis / Praktik</p>
+        <h2 class="text-lg font-bold text-arno-ink">Papan Skor Kelompok</h2>
+      </div>
+      <button id="mkb-reset-score" type="button"
+        class="min-h-[44px] px-4 rounded-full border border-arno-line bg-arno-bg text-xs font-mono font-semibold text-arno-muted hover:text-arno-terra hover:border-arno-terra cursor-pointer">
+        Reset Skor
+      </button>
+    </div>
+
+    <div id="mkb-score-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3"></div>
+  </section>
+
+  <!-- 3. Pengacak Kelompok Lokal -->
+  <section class="rounded-2xl border border-arno-line bg-arno-surface p-5 sm:p-6 space-y-4">
+    <div>
+      <p class="text-[11px] font-mono uppercase tracking-wider text-arno-terra">Alat 3 &middot; 100% Lokal di Browser</p>
+      <h2 class="text-lg font-bold text-arno-ink">Pengacak Kelompok</h2>
+      <p class="text-xs text-arno-muted mt-1">
+        Daftar nama tidak pernah dikirim ke server dan tidak disimpan setelah tab ditutup. Aman dipakai di komputer lab bersama.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+      <div class="lg:col-span-1 space-y-3">
+        <textarea id="mkb-names" rows="7" placeholder="Tempel nama atau nomor absen&#10;Satu baris satu peserta..."
+          class="w-full rounded-xl border border-arno-line bg-arno-bg p-3 text-sm text-arno-ink focus:outline-none focus:border-arno-forest"></textarea>
+
+        <div class="flex items-center justify-between gap-2">
+          <label for="mkb-group-count" class="text-xs font-mono text-arno-muted">Jumlah kelompok</label>
+          <input id="mkb-group-count" type="number" min="2" max="10" value="4"
+            class="w-20 min-h-[44px] px-2 rounded-lg border border-arno-line bg-arno-bg text-center text-sm font-mono text-arno-ink">
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          <button id="mkb-shuffle-btn" type="button"
+            class="min-h-[44px] flex-1 px-4 rounded-full bg-arno-terra text-white text-sm font-semibold hover:bg-arno-terra-dark cursor-pointer">
+            Acak
+          </button>
+          <button id="mkb-copy-groups" type="button"
+            class="min-h-[44px] px-4 rounded-full border border-arno-line bg-arno-bg text-xs font-semibold text-arno-ink hover:border-arno-forest cursor-pointer">
+            Salin
+          </button>
+          <button id="mkb-clear-names" type="button"
+            class="min-h-[44px] px-4 rounded-full border border-arno-line bg-arno-bg text-xs font-semibold text-arno-muted hover:text-arno-terra cursor-pointer">
+            Bersihkan
+          </button>
+        </div>
+
+        <p id="mkb-group-msg" class="text-xs font-mono text-arno-muted min-h-[1rem]"></p>
+      </div>
+
+      <div id="mkb-group-output" class="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-3 content-start"></div>
+    </div>
+  </section>
+
+  <footer class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-arno-muted pt-2 border-t border-arno-line">
+    <span>{{ config.extra.brand_name }} &middot; rak {{ config.extra.shelf_name | default(value="labkit") }}</span>
+    <span>{{ page.permalink }}</span>
+  </footer>
+</article>
+
+<script src="{{ get_url(path='js/mode-kelas-bersih.js') }}" defer></script>
+{% endblock content %}

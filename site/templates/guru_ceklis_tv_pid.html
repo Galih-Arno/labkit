@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+{% block title %}{{ page.title }} | {{ config.extra.brand_name }}{% endblock title %}
+{% block content %}
+<article class="w-full px-5 sm:px-8 py-8 sm:py-10">
+  <header class="border-b border-arno-line pb-6 mb-6 flex flex-wrap items-start justify-between gap-4 print:hidden">
+    <div class="space-y-2 max-w-2xl">
+      <div class="flex flex-wrap items-center gap-2 text-[11px] font-mono uppercase tracking-wider text-arno-muted">
+        <span class="px-2 py-0.5 rounded-full bg-arno-sun/70 text-arno-ink font-semibold">Ruang Guru</span>
+        <span>&middot;</span>
+        <span>Cetak A4 &amp; Offline-Ready</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-arno-ink leading-tight">
+        {{ page.title }}
+      </h1>
+      <p class="text-sm text-arno-muted leading-relaxed">
+        {{ page.description }}
+      </p>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2">
+      <button type="button" data-labkit-print
+        class="min-h-[44px] px-4 py-2 rounded-full bg-arno-forest text-white text-xs font-semibold hover:bg-arno-forest-dark transition-colors cursor-pointer">
+        Cetak / Simpan PDF A4
+      </button>
+      <button type="button" data-copy-url="{{ page.permalink }}"
+        class="min-h-[44px] px-4 py-2 rounded-full border border-arno-line bg-arno-bg text-arno-ink text-xs font-semibold hover:border-arno-terra hover:text-arno-terra transition-colors cursor-pointer">
+        Salin Tautan
+      </button>
+    </div>
+  </header>
+
+  <!-- Area Lembar Cetak 1 Halaman A4 -->
+  <div class="space-y-6 print:space-y-4">
+    <div class="hidden print:flex items-center justify-between border-b-2 border-arno-ink pb-2 mb-3">
+      <div>
+        <p class="text-lg font-bold text-arno-ink">Ceklis Aman TV PID &amp; Ringkasan RPP 2026</p>
+        <p class="text-xs text-arno-muted">Panduan cepat 1 halaman untuk ruang kelas &mdash; arnoloka (rak labkit)</p>
+      </div>
+      <span class="text-[11px] font-mono text-arno-muted">arnoloka &middot; CC BY-SA 4.0</span>
+    </div>
+
+    <!-- Bagian 1: Ceklis Sebelum & Sesudah Pakai TV PID -->
+    <section class="rounded-2xl border border-arno-line bg-arno-bg/50 p-5 sm:p-6 print:bg-white print:border-arno-ink">
+      <p class="text-[11px] font-mono uppercase tracking-wider text-arno-terra mb-1">Bagian 1 &middot; Tempel di Samping Layar</p>
+      <h2 class="text-lg font-bold text-arno-ink mb-4">Ceklis Aman Pakai TV PID / IFP Bersama</h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-sm text-arno-ink">
+        <div class="space-y-2.5">
+          <p class="font-semibold text-arno-forest">Sebelum Mulai Mengajar</p>
+          <label class="flex items-start gap-2.5 cursor-pointer">
+            <input type="checkbox" class="mt-1 h-4 w-4 accent-arno-forest shrink-0">
+            <span>Cek tidak ada akun guru lain yang masih tertinggal di browser atau aplikasi.</span>
+          </label>
+          <label class="flex items-start gap-2.5 cursor-pointer">
+            <input type="checkbox" class="mt-1 h-4 w-4 accent-arno-forest shrink-0">
+            <span>Siapkan file ajar offline di flashdisk (HTML/PDF) sebagai cadangan jika Wi-Fi putus.</span>
+          </label>
+          <label class="flex items-start gap-2.5 cursor-pointer">
+            <input type="checkbox" class="mt-1 h-4 w-4 accent-arno-forest shrink-0">
+            <span>Atur kecerahan layar &amp; ukuran teks agar terbaca dari bangku belakang.</span>
+          </label>
+        </div>
+
+        <div class="space-y-2.5">
+          <p class="font-semibold text-arno-terra">Wajib Sebelum Keluar Kelas</p>
+          <label class="flex items-start gap-2.5 cursor-pointer">
+            <input type="checkbox" class="mt-1 h-4 w-4 accent-arno-forest shrink-0">
+            <span><strong>Logout akun belajar.id / Google / Drive</strong> dari browser dan aplikasi TV PID.</span>
+          </label>
+          <label class="flex items-start gap-2.5 cursor-pointer">
+            <input type="checkbox" class="mt-1 h-4 w-4 accent-arno-forest shrink-0">
+            <span>Hapus file sensitif sementara (daftar nilai, biodata siswa) jika sempat diunduh.</span>
+          </label>
+          <label class="flex items-start gap-2.5 cursor-pointer">
+            <input type="checkbox" class="mt-1 h-4 w-4 accent-arno-forest shrink-0">
+            <span>Cabut flashdisk pribadi &amp; kembalikan layar ke posisi awal / mode siaga.</span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bagian 2: Ringkasan RPP 2026 -->
+    <section class="rounded-2xl border border-arno-line bg-arno-surface p-5 sm:p-6 print:border-arno-ink">
+      <p class="text-[11px] font-mono uppercase tracking-wider text-arno-forest mb-1">Bagian 2 &middot; Acuan Standar Proses</p>
+      <h2 class="text-lg font-bold text-arno-ink mb-2">Ringkasan Cepat RPP (Permendikdasmen No. 1 Tahun 2026)</h2>
+      <p class="text-xs text-arno-muted mb-4">
+        Berlaku sejak 5 Januari 2026. Istilah resmi kembali ke <strong>RPP</strong> dengan <strong>3 komponen minimal</strong> dan pendekatan Pembelajaran Mendalam (berkesadaran, bermakna, menggembirakan).
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+        <div class="rounded-xl border border-arno-line bg-arno-bg/60 p-4 print:bg-white">
+          <p class="text-[11px] font-mono font-semibold text-arno-forest">01 &middot; KOMPONEN</p>
+          <p class="font-bold text-arno-ink mt-1">Tujuan Pembelajaran</p>
+          <p class="text-xs text-arno-muted mt-1 leading-relaxed">
+            Apa kompetensi konkret yang harus dikuasai siswa di akhir pertemuan (selaras 8 Dimensi Profil Lulusan).
+          </p>
+        </div>
+
+        <div class="rounded-xl border border-arno-line bg-arno-bg/60 p-4 print:bg-white">
+          <p class="text-[11px] font-mono font-semibold text-arno-forest">02 &middot; KOMPONEN</p>
+          <p class="font-bold text-arno-ink mt-1">Langkah Pembelajaran</p>
+          <p class="text-xs text-arno-muted mt-1 leading-relaxed">
+            Alur inti 3 tahap: <strong>Memahami &rarr; Mengaplikasi &rarr; Merefleksi</strong> (boleh mode Plugged atau Unplugged).
+          </p>
+        </div>
+
+        <div class="rounded-xl border border-arno-line bg-arno-bg/60 p-4 print:bg-white">
+          <p class="text-[11px] font-mono font-semibold text-arno-forest">03 &middot; KOMPONEN</p>
+          <p class="font-bold text-arno-ink mt-1">Asesmen</p>
+          <p class="text-xs text-arno-muted mt-1 leading-relaxed">
+            Bukti sederhana untuk mengecek ketercapaian tujuan belajar (observasi, praktik singkat, atau refleksi).
+          </p>
+        </div>
+      </div>
+
+      <p class="text-xs text-arno-muted mt-4 pt-3 border-t border-arno-line">
+        <strong>Pengingat Privasi AI:</strong> Saat memakai AI untuk bantu menyusun draf, <strong>jangan masukkan data pribadi siswa</strong> (nama lengkap, NISN, alamat, atau nilai asli).
+      </p>
+    </section>
+
+    <footer class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-arno-muted pt-2">
+      <span>Sumber: {{ config.extra.brand_name }} &middot; rak {{ config.extra.shelf_name | default(value="labkit") }}</span>
+      <span>{{ page.permalink }}</span>
+    </footer>
+  </div>
+</article>
+{% endblock content %}
