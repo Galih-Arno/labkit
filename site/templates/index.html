@@ -1,0 +1,153 @@
+{% extends "base.html" %}
+{% block content %}
+<!-- HERO EDITORIAL -->
+<section class="w-full px-6 sm:px-10 lg:px-16 pt-14 pb-16 lg:pt-20 lg:pb-24 border-b border-lab-line">
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-end">
+    <div class="lg:col-span-8">
+      <p class="text-[11px] font-mono uppercase tracking-[0.2em] text-lab-muted mb-6">
+        Edisi Sekolah &middot; SD hingga SMK
+      </p>
+      <h1 class="text-4xl sm:text-6xl lg:text-7xl font-semibold tracking-tight leading-[1.03] text-lab-ink">
+        Ruang ajar digital yang tenang, ringan, dan siap pakai.
+      </h1>
+    </div>
+
+    <div class="lg:col-span-4 flex flex-col items-start gap-6">
+      <p class="text-sm sm:text-base text-lab-muted leading-relaxed">
+        Simulator lab virtual, generator modul ajar KKA, dan file praktik terstruktur untuk guru serta siswa Indonesia&mdash;tanpa iklan dan dapat digunakan offline.
+      </p>
+      <div class="flex flex-wrap items-center gap-5 text-sm font-medium">
+        <a href="/simulator/" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-lab-ink text-white hover:bg-lab-accent transition-colors">
+          Mulai Jelajahi
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg>
+        </a>
+        <a href="/guru/" class="text-lab-ink border-b border-lab-ink pb-0.5 hover:text-lab-accent hover:border-lab-accent transition-colors">
+          Untuk Guru
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- DIAGRAM SCHEMATIC RINGAN (pengganti kartu kotak berat, siap diganti ilustrasi) -->
+  <div class="mt-16 pt-10 border-t border-lab-line/80 grid grid-cols-1 md:grid-cols-3 gap-8 items-center text-xs text-lab-muted">
+    <div class="flex items-center gap-4">
+      <span class="h-10 w-10 rounded-full border border-lab-line bg-lab-surface flex items-center justify-center font-mono text-lab-ink">01</span>
+      <div>
+        <p class="font-semibold text-lab-ink">Modul &amp; Perangkat</p>
+        <p>Siap pakai untuk kelas Plugged &amp; Unplugged.</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-4">
+      <span class="h-10 w-10 rounded-full border border-lab-line bg-lab-surface flex items-center justify-center font-mono text-lab-ink">02</span>
+      <div>
+        <p class="font-semibold text-lab-ink">Simulasi Interaktif</p>
+        <p>Jelas di proyektor terang maupun layar laptop.</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-4">
+      <span class="h-10 w-10 rounded-full border border-lab-line bg-lab-surface flex items-center justify-center font-mono text-lab-ink">03</span>
+      <div>
+        <p class="font-semibold text-lab-ink">Skenario Praktik</p>
+        <p>File latihan siap unduh beserta kunci perbaikan.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INDEKS EDITORIAL BERNOMOR (NON-TEMPLATE) -->
+<section class="w-full px-6 sm:px-10 lg:px-16 py-16 lg:py-20">
+  <div class="flex items-baseline justify-between mb-8">
+    <p class="text-[11px] font-mono uppercase tracking-[0.2em] text-lab-muted">Indeks Sumber Daya</p>
+    <p class="text-xs font-mono text-lab-muted">03 Koleksi Utama</p>
+  </div>
+
+  <div class="border-t border-lab-line">
+    <a href="/guru/" class="editorial-row group grid grid-cols-1 md:grid-cols-12 gap-4 items-center py-8 border-b border-lab-line">
+      <span class="md:col-span-1 text-xs font-mono text-lab-muted">01</span>
+      <h2 class="md:col-span-4 text-2xl sm:text-3xl font-semibold tracking-tight text-lab-ink">Ruang Guru</h2>
+      <p class="md:col-span-5 text-sm text-lab-muted leading-relaxed">
+        Generator modul ajar KKA mode ganda, LKPD, dan rubrik penilaian siap salin untuk mempercepat persiapan mengajar.
+      </p>
+      <span class="md:col-span-2 md:text-right text-sm font-medium text-lab-ink group-hover:text-lab-accent transition-colors">
+        Buka &rarr;
+      </span>
+    </a>
+
+    <a href="/simulator/" class="editorial-row group grid grid-cols-1 md:grid-cols-12 gap-4 items-center py-8 border-b border-lab-line">
+      <span class="md:col-span-1 text-xs font-mono text-lab-muted">02</span>
+      <h2 class="md:col-span-4 text-2xl sm:text-3xl font-semibold tracking-tight text-lab-ink">Simulator Lab</h2>
+      <p class="md:col-span-5 text-sm text-lab-muted leading-relaxed">
+        Latihan visual subnetting jaringan, gerbang logika, dan konsep dasar AI langsung di browser tanpa instalasi.
+      </p>
+      <span class="md:col-span-2 md:text-right text-sm font-medium text-lab-ink group-hover:text-lab-accent transition-colors">
+        Coba &rarr;
+      </span>
+    </a>
+
+    <a href="/file-lab/" class="editorial-row group grid grid-cols-1 md:grid-cols-12 gap-4 items-center py-8 border-b border-lab-line">
+      <span class="md:col-span-1 text-xs font-mono text-lab-muted">03</span>
+      <h2 class="md:col-span-4 text-2xl sm:text-3xl font-semibold tracking-tight text-lab-ink">File Praktik</h2>
+      <p class="md:col-span-5 text-sm text-lab-muted leading-relaxed">
+        Paket kasus troubleshooting Packet Tracer (.pkt), skrip server ringan, dan kartu aktivitas cetak A4.
+      </p>
+      <span class="md:col-span-2 md:text-right text-sm font-medium text-lab-ink group-hover:text-lab-accent transition-colors">
+        Unduh &rarr;
+      </span>
+    </a>
+  </div>
+</section>
+
+<!-- SPLIT SHOWCASE & SPESIFIKASI (ala Apple/Editorial) -->
+<section class="w-full px-6 sm:px-10 lg:px-16 py-12">
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+    <div class="lg:col-span-7">
+      <div class="aspect-video rounded-2xl bg-lab-surface border border-lab-line flex flex-col items-center justify-center p-8 text-center">
+        <span class="h-14 w-14 rounded-full border border-lab-ink flex items-center justify-center mb-4">
+          <svg class="w-5 h-5 text-lab-ink ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+        <p class="text-sm font-semibold text-lab-ink">Video Panduan Perdana</p>
+        <p class="text-xs text-lab-muted mt-1">Setiap alat dilengkapi demo singkat 5&ndash;10 menit di YouTube.</p>
+      </div>
+    </div>
+
+    <div class="lg:col-span-5">
+      <p class="text-[11px] font-mono uppercase tracking-[0.2em] text-lab-muted mb-6">Prinsip Perancangan</p>
+      <div class="divide-y divide-lab-line border-t border-b border-lab-line">
+        <div class="py-4 flex items-center justify-between gap-4">
+          <span class="text-sm font-medium text-lab-ink">Biaya Akses</span>
+          <span class="text-xs font-mono text-lab-muted">100% Gratis</span>
+        </div>
+        <div class="py-4 flex items-center justify-between gap-4">
+          <span class="text-sm font-medium text-lab-ink">Iklan &amp; Pelacak</span>
+          <span class="text-xs font-mono text-lab-muted">Tidak Ada</span>
+        </div>
+        <div class="py-4 flex items-center justify-between gap-4">
+          <span class="text-sm font-medium text-lab-ink">Mode Offline</span>
+          <span class="text-xs font-mono text-lab-muted">Didukung</span>
+        </div>
+        <div class="py-4 flex items-center justify-between gap-4">
+          <span class="text-sm font-medium text-lab-ink">Cakupan Jenjang</span>
+          <span class="text-xs font-mono text-lab-muted">SD &ndash; SMK</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TENTANG PEMBUAT (PERSONAL BRANDING TENANG) -->
+<section class="w-full px-6 sm:px-10 lg:px-16 pt-12 pb-6">
+  <div class="border-t border-lab-line pt-12 grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+    <p class="md:col-span-3 text-[11px] font-mono uppercase tracking-[0.2em] text-lab-muted">
+      Tentang Pembuat
+    </p>
+    <div class="md:col-span-9 max-w-2xl">
+      <p class="text-lg sm:text-xl text-lab-ink leading-relaxed font-medium">
+        Dibangun oleh seorang guru TKJ dan praktisi lab yang percaya alat ajar berkualitas seharusnya sederhana, bebas gangguan, dan mudah diakses oleh setiap sekolah.
+      </p>
+      <p class="text-sm text-lab-muted mt-4 leading-relaxed">
+        Seluruh perangkat di sini dapat dipakai secara gratis. Dukungan sukarela hanya dihadirkan di akhir halaman alat saat benar-benar bermanfaat di kelas Anda.
+      </p>
+    </div>
+  </div>
+</section>
+{% endblock content %}

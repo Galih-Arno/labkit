@@ -1,0 +1,140 @@
+{% extends "base.html" %}
+{% block title %}{{ page.title }} | {{ config.extra.brand_name }}{% endblock title %}
+{% block content %}
+<article class="w-full px-6 sm:px-10 lg:px-16 py-12 lg:py-16">
+  <header class="max-w-4xl border-b border-lab-line pb-8 mb-10">
+    <div class="flex flex-wrap items-center gap-3 text-[11px] font-mono uppercase tracking-[0.15em] text-lab-muted mb-4">
+      {% if page.extra.mode %}<span>Mode: {{ page.extra.mode }}</span>{% endif %}
+      {% if page.extra.version %}<span>v{{ page.extra.version }}</span>{% endif %}
+    </div>
+    <h1 class="text-3xl sm:text-5xl font-semibold tracking-tight text-lab-ink leading-tight mb-4">
+      {{ page.title }}
+    </h1>
+    {% if page.description %}
+    <p class="text-base sm:text-lg text-lab-muted leading-relaxed max-w-3xl">
+      {{ page.description }}
+    </p>
+    {% endif %}
+  </header>
+
+  <div class="max-w-4xl space-y-8 text-lab-ink leading-relaxed">
+    <section class="space-y-8">
+      <!-- PANEL INPUT UTAMA -->
+      <div class="bg-lab-surface border border-lab-line rounded-2xl p-6 sm:p-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+          <div class="flex-1 max-w-sm">
+            <label for="sub-ip" class="block text-[11px] font-mono uppercase tracking-[0.15em] text-lab-muted mb-2">Alamat IPv4</label>
+            <input id="sub-ip" type="text" value="192.168.10.10" inputmode="decimal" autocomplete="off"
+              class="w-full px-4 py-2.5 rounded-xl border border-lab-line bg-lab-bg text-lab-ink font-mono text-base focus:outline-none focus:border-lab-accent">
+            <p id="sub-ip-error" class="hidden text-xs text-amber-700 mt-1.5"></p>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <div class="text-right">
+              <span class="block text-[11px] font-mono uppercase tracking-[0.15em] text-lab-muted">Prefix CIDR</span>
+              <span id="sub-cidr-label" class="text-2xl font-mono font-semibold text-lab-accent">/24</span>
+            </div>
+            <button id="sub-reset" type="button"
+              class="px-4 py-2 rounded-full border border-lab-line text-xs font-medium text-lab-muted hover:text-lab-ink hover:border-lab-ink transition-colors">
+              Reset Data
+            </button>
+          </div>
+        </div>
+
+        <div class="mb-5">
+          <input id="sub-cidr-slider" type="range" min="8" max="32" value="24"
+            class="w-full accent-[#234237] cursor-pointer">
+          <div class="flex justify-between text-[11px] font-mono text-lab-muted mt-1">
+            <span>/8</span>
+            <span>/16</span>
+            <span>/24</span>
+            <span>/30</span>
+            <span>/32</span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs text-lab-muted mr-1">Preset cepat:</span>
+          <button type="button" data-cidr-preset="24" class="px-3 py-1.5 rounded-full text-xs font-mono border border-lab-line">/24</button>
+          <button type="button" data-cidr-preset="25" class="px-3 py-1.5 rounded-full text-xs font-mono border border-lab-line">/25</button>
+          <button type="button" data-cidr-preset="26" class="px-3 py-1.5 rounded-full text-xs font-mono border border-lab-line">/26</button>
+          <button type="button" data-cidr-preset="27" class="px-3 py-1.5 rounded-full text-xs font-mono border border-lab-line">/27</button>
+          <button type="button" data-cidr-preset="28" class="px-3 py-1.5 rounded-full text-xs font-mono border border-lab-line">/28</button>
+          <button type="button" data-cidr-preset="30" class="px-3 py-1.5 rounded-full text-xs font-mono border border-lab-line">/30</button>
+        </div>
+      </div>
+
+      <!-- HASIL PERHITUNGAN (SPEC SHEET) -->
+      <div class="bg-lab-surface border border-lab-line rounded-2xl p-6 sm:p-8">
+        <p class="text-[11px] font-mono uppercase tracking-[0.2em] text-lab-muted mb-5">Ringkasan Blok Jaringan</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-y-5 gap-x-8 border-t border-lab-line pt-5">
+          <div>
+            <p class="text-xs text-lab-muted">Network Address</p>
+            <p id="out-network" class="text-lg font-mono font-semibold text-lab-ink mt-0.5">-</p>
+          </div>
+          <div>
+            <p class="text-xs text-lab-muted">Broadcast Address</p>
+            <p id="out-broadcast" class="text-lg font-mono font-semibold text-lab-ink mt-0.5">-</p>
+          </div>
+          <div>
+            <p class="text-xs text-lab-muted">Subnet Mask</p>
+            <p id="out-mask" class="text-lg font-mono font-semibold text-lab-ink mt-0.5">-</p>
+          </div>
+          <div>
+            <p class="text-xs text-lab-muted">Wildcard Mask</p>
+            <p id="out-wildcard" class="text-lg font-mono font-semibold text-lab-ink mt-0.5">-</p>
+          </div>
+          <div>
+            <p class="text-xs text-lab-muted">Rentang Usable Host</p>
+            <p id="out-range" class="text-base font-mono font-semibold text-lab-accent mt-0.5">-</p>
+          </div>
+          <div>
+            <p class="text-xs text-lab-muted">Jumlah Usable Host</p>
+            <p id="out-usable" class="text-lg font-mono font-semibold text-lab-ink mt-0.5">-</p>
+          </div>
+        </div>
+        <p id="out-note" class="text-xs text-lab-muted mt-6 pt-4 border-t border-lab-line"></p>
+      </div>
+
+      <!-- VISUALISASI BINER 32-BIT -->
+      <div class="bg-lab-surface border border-lab-line rounded-2xl p-6 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+          <p class="text-[11px] font-mono uppercase tracking-[0.2em] text-lab-muted">Visualisasi Biner 32-Bit</p>
+          <div class="flex items-center gap-4 text-xs text-lab-muted">
+            <span class="inline-flex items-center gap-1.5"><span class="h-3 w-3 rounded bg-[#234237]"></span> Bit Network</span>
+            <span class="inline-flex items-center gap-1.5"><span class="h-3 w-3 rounded bg-[#EFEFEA] border border-[#DFDFDA]"></span> Bit Host</span>
+          </div>
+        </div>
+        <div id="sub-binary-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4"></div>
+      </div>
+
+      <!-- UJI KONEKTIVITAS HOST A VS HOST B -->
+      <div class="bg-lab-surface border border-lab-line rounded-2xl p-6 sm:p-8">
+        <p class="text-[11px] font-mono uppercase tracking-[0.2em] text-lab-muted mb-4">Uji Konektivitas Dua Perangkat</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
+          <div>
+            <label for="host-a" class="block text-xs text-lab-muted mb-1.5">Host A</label>
+            <input id="host-a" type="text" value="192.168.10.10" inputmode="decimal" autocomplete="off"
+              class="w-full px-4 py-2 rounded-xl border border-lab-line bg-lab-bg text-lab-ink font-mono text-sm focus:outline-none focus:border-lab-accent">
+          </div>
+          <div>
+            <label for="host-b" class="block text-xs text-lab-muted mb-1.5">Host B</label>
+            <input id="host-b" type="text" value="192.168.10.50" inputmode="decimal" autocomplete="off"
+              class="w-full px-4 py-2 rounded-xl border border-lab-line bg-lab-bg text-lab-ink font-mono text-sm focus:outline-none focus:border-lab-accent">
+          </div>
+        </div>
+        <div class="border-t border-lab-line pt-4">
+          <p id="host-result" class="text-sm font-semibold text-lab-accent">-</p>
+          <p id="host-result-desc" class="text-xs text-lab-muted mt-1"></p>
+        </div>
+      </div>
+    </section>
+
+    {% include "shortcodes/sawer.html" %}
+  </div>
+
+  {% if page.extra.js_module %}
+  <script src="/js/{{ page.extra.js_module }}" defer></script>
+  {% endif %}
+</article>
+{% endblock content %}

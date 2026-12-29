@@ -1,0 +1,174 @@
+{% extends "base.html" %}
+{% block title %}{{ page.title }} | {{ config.extra.brand_name }}{% endblock title %}
+{% block content %}
+<article class="w-full px-6 sm:px-10 lg:px-16 py-12 lg:py-16">
+  <header class="max-w-4xl border-b border-lab-line pb-8 mb-10">
+    <div class="flex flex-wrap items-center gap-3 text-[11px] font-mono uppercase tracking-[0.15em] text-lab-muted mb-4">
+      {% if page.extra.software %}<span>{{ page.extra.software }}</span>{% endif %}
+      {% if page.extra.version %}<span>v{{ page.extra.version }}</span>{% endif %}
+      <span>5 Kasus Praktik</span>
+    </div>
+    <h1 class="text-3xl sm:text-5xl font-semibold tracking-tight text-lab-ink leading-tight mb-4">
+      {{ page.title }}
+    </h1>
+    {% if page.description %}
+    <p class="text-base sm:text-lg text-lab-muted leading-relaxed max-w-3xl">
+      {{ page.description }}
+    </p>
+    {% endif %}
+  </header>
+
+  <div class="max-w-4xl space-y-8 text-lab-ink leading-relaxed">
+    <!-- CATATAN LINGKUNGAN UJI -->
+    <section class="bg-lab-surface border border-lab-line rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div>
+        <p class="text-[11px] font-mono uppercase tracking-[0.2em] text-lab-muted mb-1">Lingkungan Uji</p>
+        <p class="text-sm text-lab-ink">Jalankan seluruh file skenario ini hanya di <strong>Cisco Packet Tracer</strong> (lab lokal). Verifikasi keaslian file menggunakan nilai SHA-256 sebelum dibagikan ke PC siswa.</p>
+      </div>
+      <span class="shrink-0 text-xs font-mono text-lab-muted border border-lab-line rounded-full px-3 py-1 bg-lab-bg">
+        Format .pkt
+      </span>
+    </section>
+
+    <!-- DAFTAR 5 SKENARIO KASUS -->
+    <section class="border-t border-lab-line divide-y divide-lab-line">
+      <!-- Kasus 01 -->
+      <div class="py-8 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+          <div class="flex items-baseline gap-4">
+            <span class="text-xs font-mono text-lab-muted">01</span>
+            <h2 class="text-xl font-semibold text-lab-ink">Salah Subnet Mask</h2>
+          </div>
+          <span class="text-xs font-mono text-lab-muted">kasus-01-subnet-mask.pkt</span>
+        </div>
+        <p class="text-sm text-lab-muted sm:pl-8">
+          <strong>Gejala:</strong> PC-A dan PC-B terhubung ke satu switch yang sama, namun ping gagal meski keduanya memiliki awalan IP yang mirip.
+        </p>
+        <div class="sm:pl-8 flex flex-wrap items-center gap-4 text-xs font-mono">
+          <span class="px-3 py-1.5 rounded-full bg-lab-bg border border-lab-line text-lab-muted">File rilis: segera diunggah</span>
+          <span class="text-lab-muted">SHA-256: <span class="text-lab-ink">pending-release</span></span>
+        </div>
+        <details class="sm:pl-8 group">
+          <summary class="cursor-pointer inline-flex items-center gap-2 text-sm font-medium text-lab-accent hover:underline select-none">
+            Lihat Petunjuk &amp; Kunci Perbaikan
+          </summary>
+          <div class="mt-3 p-4 rounded-xl bg-lab-surface border border-lab-line text-sm text-lab-muted space-y-1.5">
+            <p><strong class="text-lab-ink">Petunjuk:</strong> Periksa subnet mask di kedua PC menggunakan perintah <code class="font-mono text-xs bg-lab-bg px-1.5 py-0.5 rounded">ipconfig</code>.</p>
+            <p><strong class="text-lab-ink">Perbaikan:</strong> Samakan subnet mask kedua perangkat sesuai blok jaringan yang ditetapkan (misalnya <code class="font-mono text-xs bg-lab-bg px-1.5 py-0.5 rounded">255.255.255.192</code> untuk <code class="font-mono text-xs bg-lab-bg px-1.5 py-0.5 rounded">/26</code>).</p>
+          </div>
+        </details>
+      </div>
+
+      <!-- Kasus 02 -->
+      <div class="py-8 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+          <div class="flex items-baseline gap-4">
+            <span class="text-xs font-mono text-lab-muted">02</span>
+            <h2 class="text-xl font-semibold text-lab-ink">Default Gateway Keliru</h2>
+          </div>
+          <span class="text-xs font-mono text-lab-muted">kasus-02-gateway.pkt</span>
+        </div>
+        <p class="text-sm text-lab-muted sm:pl-8">
+          <strong>Gejala:</strong> Ping ke sesama PC dalam satu ruangan berhasil, tetapi ping ke server di jaringan berbeda selalu <em>Request timed out</em>.
+        </p>
+        <div class="sm:pl-8 flex flex-wrap items-center gap-4 text-xs font-mono">
+          <span class="px-3 py-1.5 rounded-full bg-lab-bg border border-lab-line text-lab-muted">File rilis: segera diunggah</span>
+          <span class="text-lab-muted">SHA-256: <span class="text-lab-ink">pending-release</span></span>
+        </div>
+        <details class="sm:pl-8 group">
+          <summary class="cursor-pointer inline-flex items-center gap-2 text-sm font-medium text-lab-accent hover:underline select-none">
+            Lihat Petunjuk &amp; Kunci Perbaikan
+          </summary>
+          <div class="mt-3 p-4 rounded-xl bg-lab-surface border border-lab-line text-sm text-lab-muted space-y-1.5">
+            <p><strong class="text-lab-ink">Petunjuk:</strong> Bandingkan alamat <em>Default Gateway</em> pada PC dengan IP interface router yang mengarah ke segmen tersebut.</p>
+            <p><strong class="text-lab-ink">Perbaikan:</strong> Perbaiki nilai <em>Default Gateway</em> PC agar tepat menuju IP interface router lokal.</p>
+          </div>
+        </details>
+      </div>
+
+      <!-- Kasus 03 -->
+      <div class="py-8 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+          <div class="flex items-baseline gap-4">
+            <span class="text-xs font-mono text-lab-muted">03</span>
+            <h2 class="text-xl font-semibold text-lab-ink">Port Switch Shutdown / Salah VLAN</h2>
+          </div>
+          <span class="text-xs font-mono text-lab-muted">kasus-03-port-vlan.pkt</span>
+        </div>
+        <p class="text-sm text-lab-muted sm:pl-8">
+          <strong>Gejala:</strong> Lampu indikator pada salah satu PC ke switch mati atau berwarna oranye, dan PC tidak bisa menjangkau perangkat lain di VLAN yang sama.
+        </p>
+        <div class="sm:pl-8 flex flex-wrap items-center gap-4 text-xs font-mono">
+          <span class="px-3 py-1.5 rounded-full bg-lab-bg border border-lab-line text-lab-muted">File rilis: segera diunggah</span>
+          <span class="text-lab-muted">SHA-256: <span class="text-lab-ink">pending-release</span></span>
+        </div>
+        <details class="sm:pl-8 group">
+          <summary class="cursor-pointer inline-flex items-center gap-2 text-sm font-medium text-lab-accent hover:underline select-none">
+            Lihat Petunjuk &amp; Kunci Perbaikan
+          </summary>
+          <div class="mt-3 p-4 rounded-xl bg-lab-surface border border-lab-line text-sm text-lab-muted space-y-1.5">
+            <p><strong class="text-lab-ink">Petunjuk:</strong> Jalankan <code class="font-mono text-xs bg-lab-bg px-1.5 py-0.5 rounded">show vlan brief</code> dan <code class="font-mono text-xs bg-lab-bg px-1.5 py-0.5 rounded">show ip interface brief</code> di CLI switch.</p>
+            <p><strong class="text-lab-ink">Perbaikan:</strong> Aktifkan port dengan <code class="font-mono text-xs bg-lab-bg px-1.5 py-0.5 rounded">no shutdown</code> dan masukkan ke VLAN yang sesuai (<code class="font-mono text-xs bg-lab-bg px-1.5 py-0.5 rounded">switchport access vlan [id]</code>).</p>
+          </div>
+        </details>
+      </div>
+
+      <!-- Kasus 04 -->
+      <div class="py-8 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+          <div class="flex items-baseline gap-4">
+            <span class="text-xs font-mono text-lab-muted">04</span>
+            <h2 class="text-xl font-semibold text-lab-ink">Konflik Alamat IP (Duplicate IP)</h2>
+          </div>
+          <span class="text-xs font-mono text-lab-muted">kasus-04-duplicate-ip.pkt</span>
+        </div>
+        <p class="text-sm text-lab-muted sm:pl-8">
+          <strong>Gejala:</strong> Koneksi antar PC dalam satu lab berjalan tidak stabil atau muncul peringatan IP sudah digunakan di jaringan.
+        </p>
+        <div class="sm:pl-8 flex flex-wrap items-center gap-4 text-xs font-mono">
+          <span class="px-3 py-1.5 rounded-full bg-lab-bg border border-lab-line text-lab-muted">File rilis: segera diunggah</span>
+          <span class="text-lab-muted">SHA-256: <span class="text-lab-ink">pending-release</span></span>
+        </div>
+        <details class="sm:pl-8 group">
+          <summary class="cursor-pointer inline-flex items-center gap-2 text-sm font-medium text-lab-accent hover:underline select-none">
+            Lihat Petunjuk &amp; Kunci Perbaikan
+          </summary>
+          <div class="mt-3 p-4 rounded-xl bg-lab-surface border border-lab-line text-sm text-lab-muted space-y-1.5">
+            <p><strong class="text-lab-ink">Petunjuk:</strong> Cek alamat IPv4 tiap PC secara berurutan untuk menemukan dua host dengan IP identik.</p>
+            <p><strong class="text-lab-ink">Perbaikan:</strong> Ubah IP salah satu perangkat ke alamat unik yang masih tersedia di dalam rentang usable host.</p>
+          </div>
+        </details>
+      </div>
+
+      <!-- Kasus 05 -->
+      <div class="py-8 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+          <div class="flex items-baseline gap-4">
+            <span class="text-xs font-mono text-lab-muted">05</span>
+            <h2 class="text-xl font-semibold text-lab-ink">Interface Router Belum Aktif</h2>
+          </div>
+          <span class="text-xs font-mono text-lab-muted">kasus-05-router-down.pkt</span>
+        </div>
+        <p class="text-sm text-lab-muted sm:pl-8">
+          <strong>Gejala:</strong> Kabel sudah terpasang benar dan IP PC sudah tepat, tetapi indikator link antara switch dan router tetap merah.
+        </p>
+        <div class="sm:pl-8 flex flex-wrap items-center gap-4 text-xs font-mono">
+          <span class="px-3 py-1.5 rounded-full bg-lab-bg border border-lab-line text-lab-muted">File rilis: segera diunggah</span>
+          <span class="text-lab-muted">SHA-256: <span class="text-lab-ink">pending-release</span></span>
+        </div>
+        <details class="sm:pl-8 group">
+          <summary class="cursor-pointer inline-flex items-center gap-2 text-sm font-medium text-lab-accent hover:underline select-none">
+            Lihat Petunjuk &amp; Kunci Perbaikan
+          </summary>
+          <div class="mt-3 p-4 rounded-xl bg-lab-surface border border-lab-line text-sm text-lab-muted space-y-1.5">
+            <p><strong class="text-lab-ink">Petunjuk:</strong> Jalankan <code class="font-mono text-xs bg-lab-bg px-1.5 py-0.5 rounded">show ip interface brief</code> di router; perhatikan status <em>administratively down</em>.</p>
+            <p><strong class="text-lab-ink">Perbaikan:</strong> Masuk ke mode konfigurasi interface terkait lalu jalankan <code class="font-mono text-xs bg-lab-bg px-1.5 py-0.5 rounded">no shutdown</code> dan simpan dengan <code class="font-mono text-xs bg-lab-bg px-1.5 py-0.5 rounded">write memory</code>.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    {% include "shortcodes/sawer.html" %}
+  </div>
+</article>
+{% endblock content %}

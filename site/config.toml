@@ -1,0 +1,31 @@
+base_url = "https://example.github.io/labkit"
+title = "labkit - Simulator Lab Virtual, Modul Ajar KKA & File Praktik Gratis"
+description = "labkit adalah platform edukasi terbuka gratis untuk guru dan siswa Indonesia (SD-SMK). Menyediakan simulator lab virtual ringan, generator modul ajar KKA, dan file praktik jaringan siap pakai tanpa iklan."
+default_language = "id"
+compile_sass = false
+build_search_index = false
+generate_feeds = false
+
+taxonomies = [
+  { name = "jenjang", feed = false },
+  { name = "kategori", feed = false },
+]
+
+[markdown]
+external_links_target_blank = true
+external_links_no_follow = true
+external_links_no_referrer = true
+
+[extra]
+brand_name = "labkit"
+author = "Tech-Educator & Praktisi Lab TKJ"
+license_code = "MIT"
+license_content = "CC BY-SA 4.0"
+
+# Sumber Tunggal (Single Source of Truth) untuk donasi & tautan eksternal
+saweria_url = ""
+trakteer_url = ""
+qris_image = ""
+qris_receiver = "labkit"
+youtube_channel = ""
+feedback_url = ""

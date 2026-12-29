@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self';">
+  <title>{% block title %}{{ config.title }}{% endblock title %}</title>
+  <meta name="description" content="{{ config.description }}">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#F6F6F3">
+  <link rel="stylesheet" href="/css/output.css">
+  <!-- labkit official source: open-resource edukasi Indonesia. Harap cantumkan atribusi resmi. -->
+</head>
+<body class="min-h-screen flex flex-col bg-lab-bg text-lab-ink antialiased">
+  <header class="w-full bg-lab-bg/90 backdrop-blur border-b border-lab-line sticky top-0 z-20">
+    <div class="w-full px-6 sm:px-10 lg:px-16 h-16 grid grid-cols-3 items-center">
+      <nav class="flex items-center gap-4 sm:gap-6 text-xs sm:text-sm font-medium text-lab-muted">
+        <a href="/guru/" class="hover:text-lab-ink transition-colors whitespace-nowrap">Ruang Guru</a>
+        <a href="/simulator/" class="hover:text-lab-ink transition-colors whitespace-nowrap">Simulator</a>
+        <a href="/file-lab/" class="hidden sm:inline hover:text-lab-ink transition-colors whitespace-nowrap">File Lab</a>
+      </nav>
+
+      <div class="text-center">
+        <a href="/" class="inline-flex items-center gap-1.5 font-semibold text-base sm:text-lg tracking-tight text-lab-ink">
+          <span>{{ config.extra.brand_name }}</span>
+          <span class="h-1.5 w-1.5 rounded-full bg-lab-accent"></span>
+        </a>
+      </div>
+
+      <div class="flex justify-end">
+        <span class="text-[11px] font-mono text-lab-muted border border-lab-line rounded-full px-3 py-1 bg-lab-surface/60">
+          Gratis &middot; Terbuka
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 w-full">
+    {% block content %}{% endblock content %}
+  </main>
+
+  <footer class="w-full border-t border-lab-line mt-16">
+    <div class="w-full px-6 sm:px-10 lg:px-16 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-lab-muted">
+      <p><span class="font-semibold text-lab-ink">{{ config.extra.brand_name }}</span> &mdash; Ekosistem edukasi terbuka tanpa iklan untuk sekolah Indonesia.</p>
+      <p class="font-mono">Kode: {{ config.extra.license_code }} &middot; Materi: {{ config.extra.license_content }}</p>
+    </div>
+  </footer>
+</body>
+</html>
