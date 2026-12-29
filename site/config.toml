@@ -1,6 +1,6 @@
 base_url = "https://example.github.io/labkit"
-title = "labkit - Simulator Lab Virtual, Modul Ajar KKA & File Praktik Gratis"
-description = "labkit adalah platform edukasi terbuka gratis untuk guru dan siswa Indonesia (SD-SMK). Menyediakan simulator lab virtual ringan, generator modul ajar KKA, dan file praktik jaringan siap pakai tanpa iklan."
+title = "arnoloka"
+description = "Catatan personal arnoloka seputar praktik jaringan, mengajar TKJ, dan eksperimen ringan. Dilengkapi rak alat labkit."
 default_language = "id"
 compile_sass = false
 build_search_index = false
@@ -17,8 +17,8 @@ external_links_no_follow = true
 external_links_no_referrer = true
 
 [extra]
-brand_name = "labkit"
-author = "Tech-Educator & Praktisi Lab TKJ"
+brand_name = "arnoloka"
+author = "arnoloka"
 license_code = "MIT"
 license_content = "CC BY-SA 4.0"
 
@@ -26,6 +26,9 @@ license_content = "CC BY-SA 4.0"
 saweria_url = ""
 trakteer_url = ""
 qris_image = ""
-qris_receiver = "labkit"
+qris_receiver = "arnoloka"
 youtube_channel = "https://www.youtube.com/channel/UCTeDg8olyJ7zkTfYF5paGhQ"
 feedback_url = ""
+shelf_name = "labkit"
+handle = "@arnoloka"
+bio = "Guru TKJ & pengoprek lab. Catatan ngajar, eksperimen ringan, dan alat kecil di rak labkit."

@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}{{ section.title }} | {{ config.title }}{% endblock title %}
+{% block content %}
+<div class="sticky top-14 md:top-0 z-20 bg-arno-surface/95 backdrop-blur border-b border-arno-line px-5 sm:px-6 h-12 flex items-center justify-between">
+  <div class="flex items-center gap-6 text-sm font-semibold">
+    <a href="{{ get_url(path='@/_index.md') }}" class="text-arno-muted hover:text-arno-ink py-3 transition-colors">Utas</a>
+    <a href="{{ get_url(path='@/labkit/_index.md') }}" class="text-arno-ink border-b-2 border-arno-forest py-3">Rak {{ config.extra.shelf_name | default(value="labkit") }}</a>
+  </div>
+  <span class="text-[11px] font-mono text-arno-muted">3 rak</span>
+</div>
+
+<header class="px-5 sm:px-6 py-6 border-b border-arno-line">
+  <h1 class="text-2xl font-bold tracking-tight text-arno-ink mb-1.5">{{ section.title }}</h1>
+  <p class="text-sm text-arno-muted leading-relaxed max-w-2xl">{{ section.description }}</p>
+</header>
+
+<section class="divide-y divide-arno-line">
+  {% for slug in ["simulator/_index.md", "guru/_index.md", "file-lab/_index.md"] %}
+    {% set sec = get_section(path=slug) %}
+    <div class="px-5 sm:px-6 py-6 space-y-4">
+      <div class="flex items-baseline justify-between gap-4">
+        <div>
+          <h2 class="text-base font-bold text-arno-forest">{{ sec.title }}</h2>
+          <p class="text-xs text-arno-muted mt-0.5">{{ sec.description }}</p>
+        </div>
+        <a href="{{ sec.permalink }}" class="text-xs font-mono text-arno-terra hover:underline shrink-0">Buka rak &rarr;</a>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        {% for p in sec.pages %}
+        <a href="{{ p.permalink }}" class="block rounded-xl border border-arno-line bg-arno-bg/50 p-4 hover:border-arno-forest hover:bg-arno-surface transition-colors">
+          <p class="text-sm font-semibold text-arno-ink leading-snug">{{ p.title }}</p>
+          <p class="text-xs text-arno-muted mt-1 line-clamp-2">{{ p.description }}</p>
+        </a>
+        {% endfor %}
+      </div>
+    </div>
+  {% endfor %}
+</section>
+{% endblock content %}

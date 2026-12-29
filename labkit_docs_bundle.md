@@ -135,6 +135,10 @@ Rujukan lengkap ada di `docs/07-security-hardening.md`. Aturan singkat yang waji
 6. **Donation & QRIS Safety:** Simpan tautan donasi/QRIS hanya di `site/config.toml` (tanpa embed JS/iframe pihak ketiga), wajib `rel="noopener noreferrer"`, dan tinjau ketat setiap perubahan pada file donasi/QRIS.
 7. **Anti-Scraping & Watermarking:** Sertakan atribusi halus/watermark resmi `labkit` pada file cetak & hasil ekspor, serta jaga `robots.txt` agar ramah SEO namun membatasi scraper agresif.
 8. **Shared-PC Privacy & Script Safety:** Skrip `.sh`/`.rsc` wajib aman untuk VM/lab, dan simulator yang memakai `localStorage` wajib menyediakan tombol Reset Data untuk PC lab sekolah.
+## 9. Rebranding & Arah Produk Aktif (arnoloka)
+- Identitas utama diperbarui menjadi **arnoloka** (official mini ala Threads); **labkit** berfungsi sebagai rak alat di dalamnya.
+- Palet warna aktif mengacu pada `docs/10-arnoloka-threads-redesign.md`: latar `#FAF9F7`, permukaan `#FFFFFF`, teks `#181715`, primer `#A2582A`, sekunder `#1C4E29`, aksen `#FBE112` (teks gelap di atas kuning).
+- Gunakan gaya tulis personal & tenang tanpa bahasa promosi berlebihan; utas bersambung dikelola di `site/content/utas/` dan disusun lokal melalui `tools/composer.html` (tidak dipublikasikan).
 
 =========================================
 FILE: docs/00-vision-and-scope.md
@@ -479,6 +483,40 @@ FILE: docs/09-sitemap-and-routing.md
 5. Menemukan kotak apresiasi sukarela (sawer()) di bagian paling bawah setelah alat selesai digunakan.
 
 =========================================
+FILE: docs/10-arnoloka-threads-redesign.md
+=========================================
+# 10 - Arah Ulang arnoloka (Official Mini ala Threads + Rak labkit)
+
+## 1. Identitas
+- Brand utama: arnoloka (official mini dari channel YouTube arnoloka)
+- Rak alat di dalam situs: labkit (berisi guru/, simulator/, file-lab/)
+- Gaya bahasa: personal, tenang, catatan praktisi (tanpa bahasa brosur/promo startup)
+- Aturan YouTube: tidak memaksa pengunjung menonton video; tautan video hanya tampil sebagai kartu lampiran tipis pada utas yang relevan.
+
+## 2. Palet Warna & Kontras
+- Kanvas latar: #FAF9F7 | Permukaan feed: #FFFFFF | Garis pemisah: #E6E2DC
+- Teks utama: #181715 | Teks sekunder: #66615A
+- Primer (terakota): #A2582A (aman dengan teks putih #FFFFFF)
+- Sekunder (hijau hutan): #1C4E29 (aman dengan teks putih #FFFFFF)
+- Aksen (kuning): #FBE112 (hanya sebagai fill/garis tipis/pil dengan teks gelap #181715 atau #1C4E29; dilarang jadi warna teks di atas putih)
+
+## 3. Arsitektur Tata Letak (Adaptasi Referensi 3-Kolom)
+- Desktop (>= 1280px): Sidebar kiri (Beranda, Cari, Rak labkit, Tersimpan, Tentang + filter topik) | Kolom feed tengah | Panel kanan (cari cepat + sorotan terbaru).
+- Laptop / zoom 110% (768px - 1279px): Sidebar kiri otomatis menyusut menjadi rel ikon ramping; kolom feed tetap lega untuk proyektor.
+- HP (< 768px): Header atas tipis + navigasi bawah ringkas.
+
+## 4. Konten Utas & Composer Lokal
+- Postingan disimpan sebagai Markdown di site/content/utas/ (penamaan YYYY-MM-DD-judul.md).
+- Pemisah lanjutan utas: komentar HTML <!-- lanjut --> di dalam body Markdown.
+- Composer lokal: tools/composer.html (di luar folder site/, tidak ikut ter-publish ke GitHub Pages) untuk menyusun utas via modal ala New thread dan mengekspor file .md.
+
+## 5. Keamanan & Kebijakan Statis
+- Tetap zero-npm (Zola + Tailwind Standalone + Vanilla JS).
+- Tidak ada fitur palsu (tanpa angka like/komentar/repost fiktif).
+- Fitur Tersimpan disimpan lokal di browser (localStorage) dengan tombol bersihkan data.
+- Kotak apresiasi sukarela tidak ditempel mekanis di semua halaman; diletakkan tenang di halaman Tentang atau kaki panel kanan.
+
+=========================================
 FILE: docs/PROGRESS.md
 =========================================
 # Log Progres Proyek labkit
@@ -515,4 +553,12 @@ Dokumen ini mencatat setiap tonggak selesai, hasil audit, dan langkah berikutnya
   - /guru/pembuat-lkpd-rubrik-pbl/
   - /file-lab/starter-kit-linux-mikrotik-ram-4gb/
 - [ ] **TERTUNDA:** Pembuatan 5 file Cisco Packet Tracer (.pkt) asli untuk `/file-lab/lab-troubleshooting-jaringan-dasar/`, perhitungan SHA-256 (`SHA256SUMS.txt`), dan unggah ke GitHub Releases (tag `v1.0.0-lab-pkt`).
+
+## Arah Ulang arnoloka (Tahap 1)
+- [x] Rebranding Tahap 1: identitas arnoloka + rak labkit, palet #A2582A / #1C4E29 / #FBE112, dan docs/10-arnoloka-threads-redesign.md.
+## Arah Ulang arnoloka (Tahap 2 & 3)
+- [x] Tahap 2: Rombak kerangka 3-kolom ala Threads (`base.html`, `index.html`, `section.html`), rel ikon responsif, navigasi bawah HP, dan halaman rak `/labkit/`.
+- [x] Tahap 3: Sistem utas bersambung (`site/content/utas/`, template `utas_page.html` dengan pemisah `<!-- lanjut -->`), utas perdana, pencarian cepat klien & bookmark lokal `localStorage` di `labkit-ui.js`.
+- [x] Composer lokal: `tools/composer.html` (di luar `site/`, tidak ikut ter-publish) untuk menulis utas ala modal *New thread* dan ekspor file `.md`.
+- [x] Verifikasi lokal: `zola check` & `zola build` lolos bersih (12 pages, 0 orphan, 5 sections) dan tampilan terverifikasi di `http://127.0.0.1:1111`.
 

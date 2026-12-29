@@ -1,153 +1,102 @@
 {% extends "base.html" %}
 {% block content %}
-<!-- HERO EDITORIAL -->
-<section class="w-full px-6 sm:px-10 lg:px-16 pt-14 pb-16 lg:pt-20 lg:pb-24 border-b border-lab-line">
-  <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-end">
-    <div class="lg:col-span-8">
-      <p class="text-[11px] font-mono uppercase tracking-[0.2em] text-lab-muted mb-6">
-        Edisi Sekolah &middot; SD hingga SMK
-      </p>
-      <h1 class="text-4xl sm:text-6xl lg:text-7xl font-semibold tracking-tight leading-[1.03] text-lab-ink">
-        Ruang ajar digital yang tenang, ringan, dan siap pakai.
-      </h1>
-    </div>
-
-    <div class="lg:col-span-4 flex flex-col items-start gap-6">
-      <p class="text-sm sm:text-base text-lab-muted leading-relaxed">
-        Simulator lab virtual, generator modul ajar KKA, dan file praktik terstruktur untuk guru serta siswa Indonesia&mdash;tanpa iklan dan dapat digunakan offline.
-      </p>
-      <div class="flex flex-wrap items-center gap-5 text-sm font-medium">
-        <a href="{{ get_url(path='@/simulator/_index.md') }}" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-lab-ink text-white hover:bg-lab-accent transition-colors">
-          Mulai Jelajahi
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25"/></svg>
-        </a>
-        <a href="{{ get_url(path='@/guru/_index.md') }}" class="text-lab-ink border-b border-lab-ink pb-0.5 hover:text-lab-accent hover:border-lab-accent transition-colors">
-          Untuk Guru
-        </a>
-      </div>
-    </div>
+<!-- Header Tab Ala Threads -->
+<div class="sticky top-14 md:top-0 z-20 bg-arno-surface/95 backdrop-blur border-b border-arno-line px-5 sm:px-6 h-12 flex items-center justify-between">
+  <div class="flex items-center gap-6 text-sm font-semibold">
+    <a href="{{ get_url(path='@/_index.md') }}" class="text-arno-ink border-b-2 border-arno-forest py-3">Utas</a>
+    <a href="{{ get_url(path='@/labkit/_index.md') }}" class="text-arno-muted hover:text-arno-ink py-3 transition-colors">Rak {{ config.extra.shelf_name | default(value="labkit") }}</a>
   </div>
+  <span class="text-[11px] font-mono text-arno-muted hidden sm:inline">{{ config.extra.handle | default(value="@arnoloka") }}</span>
+</div>
 
-  <!-- DIAGRAM SCHEMATIC RINGAN (pengganti kartu kotak berat, siap diganti ilustrasi) -->
-  <div class="mt-16 pt-10 border-t border-lab-line/80 grid grid-cols-1 md:grid-cols-3 gap-8 items-center text-xs text-lab-muted">
-    <div class="flex items-center gap-4">
-      <span class="h-10 w-10 rounded-full border border-lab-line bg-lab-surface flex items-center justify-center font-mono text-lab-ink">01</span>
-      <div>
-        <p class="font-semibold text-lab-ink">Modul &amp; Perangkat</p>
-        <p>Siap pakai untuk kelas Plugged &amp; Unplugged.</p>
-      </div>
-    </div>
-    <div class="flex items-center gap-4">
-      <span class="h-10 w-10 rounded-full border border-lab-line bg-lab-surface flex items-center justify-center font-mono text-lab-ink">02</span>
-      <div>
-        <p class="font-semibold text-lab-ink">Simulasi Interaktif</p>
-        <p>Jelas di proyektor terang maupun layar laptop.</p>
-      </div>
-    </div>
-    <div class="flex items-center gap-4">
-      <span class="h-10 w-10 rounded-full border border-lab-line bg-lab-surface flex items-center justify-center font-mono text-lab-ink">03</span>
-      <div>
-        <p class="font-semibold text-lab-ink">Skenario Praktik</p>
-        <p>File latihan siap unduh beserta kunci perbaikan.</p>
-      </div>
-    </div>
+<!-- Profil Mini arnoloka -->
+<section class="px-5 sm:px-6 py-6 border-b border-arno-line flex items-start gap-4">
+  <div class="w-14 h-14 rounded-full bg-arno-forest text-arno-sun flex items-center justify-center text-2xl font-mono font-bold shrink-0">
+    a
   </div>
-</section>
-
-<!-- INDEKS EDITORIAL BERNOMOR (NON-TEMPLATE) -->
-<section class="w-full px-6 sm:px-10 lg:px-16 py-16 lg:py-20">
-  <div class="flex items-baseline justify-between mb-8">
-    <p class="text-[11px] font-mono uppercase tracking-[0.2em] text-lab-muted">Indeks Sumber Daya</p>
-    <p class="text-xs font-mono text-lab-muted">03 Koleksi Utama</p>
-  </div>
-
-  <div class="border-t border-lab-line">
-    <a href="{{ get_url(path='@/guru/_index.md') }}" class="editorial-row group grid grid-cols-1 md:grid-cols-12 gap-4 items-center py-8 border-b border-lab-line">
-      <span class="md:col-span-1 text-xs font-mono text-lab-muted">01</span>
-      <h2 class="md:col-span-4 text-2xl sm:text-3xl font-semibold tracking-tight text-lab-ink">Ruang Guru</h2>
-      <p class="md:col-span-5 text-sm text-lab-muted leading-relaxed">
-        Generator modul ajar KKA mode ganda, LKPD, dan rubrik penilaian siap salin untuk mempercepat persiapan mengajar.
-      </p>
-      <span class="md:col-span-2 md:text-right text-sm font-medium text-lab-ink group-hover:text-lab-accent transition-colors">
-        Buka &rarr;
-      </span>
-    </a>
-
-    <a href="{{ get_url(path='@/simulator/_index.md') }}" class="editorial-row group grid grid-cols-1 md:grid-cols-12 gap-4 items-center py-8 border-b border-lab-line">
-      <span class="md:col-span-1 text-xs font-mono text-lab-muted">02</span>
-      <h2 class="md:col-span-4 text-2xl sm:text-3xl font-semibold tracking-tight text-lab-ink">Simulator Lab</h2>
-      <p class="md:col-span-5 text-sm text-lab-muted leading-relaxed">
-        Latihan visual subnetting jaringan, gerbang logika, dan konsep dasar AI langsung di browser tanpa instalasi.
-      </p>
-      <span class="md:col-span-2 md:text-right text-sm font-medium text-lab-ink group-hover:text-lab-accent transition-colors">
-        Coba &rarr;
-      </span>
-    </a>
-
-    <a href="{{ get_url(path='@/file-lab/_index.md') }}" class="editorial-row group grid grid-cols-1 md:grid-cols-12 gap-4 items-center py-8 border-b border-lab-line">
-      <span class="md:col-span-1 text-xs font-mono text-lab-muted">03</span>
-      <h2 class="md:col-span-4 text-2xl sm:text-3xl font-semibold tracking-tight text-lab-ink">File Praktik</h2>
-      <p class="md:col-span-5 text-sm text-lab-muted leading-relaxed">
-        Paket kasus troubleshooting Packet Tracer (.pkt), skrip server ringan, dan kartu aktivitas cetak A4.
-      </p>
-      <span class="md:col-span-2 md:text-right text-sm font-medium text-lab-ink group-hover:text-lab-accent transition-colors">
-        Unduh &rarr;
-      </span>
-    </a>
-  </div>
-</section>
-
-<!-- SPLIT SHOWCASE & SPESIFIKASI (ala Apple/Editorial) -->
-<section class="w-full px-6 sm:px-10 lg:px-16 py-12">
-  <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-    <div class="lg:col-span-7">
-      <div class="aspect-video rounded-2xl bg-lab-surface border border-lab-line flex flex-col items-center justify-center p-8 text-center">
-        <span class="h-14 w-14 rounded-full border border-lab-ink flex items-center justify-center mb-4">
-          <svg class="w-5 h-5 text-lab-ink ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-        </span>
-        <p class="text-sm font-semibold text-lab-ink">Video Panduan Perdana</p>
-        <p class="text-xs text-lab-muted mt-1">Setiap alat dilengkapi demo singkat 5&ndash;10 menit di YouTube.</p>
-      </div>
+  <div class="min-w-0 flex-1 space-y-2">
+    <div class="flex flex-wrap items-center gap-2">
+      <h1 class="text-xl font-bold tracking-tight text-arno-ink">{{ config.extra.brand_name | default(value="arnoloka") }}</h1>
+      <span class="text-xs font-mono px-2 py-0.5 rounded-full bg-arno-sun text-arno-ink font-semibold">rak {{ config.extra.shelf_name | default(value="labkit") }}</span>
     </div>
-
-    <div class="lg:col-span-5">
-      <p class="text-[11px] font-mono uppercase tracking-[0.2em] text-lab-muted mb-6">Prinsip Perancangan</p>
-      <div class="divide-y divide-lab-line border-t border-b border-lab-line">
-        <div class="py-4 flex items-center justify-between gap-4">
-          <span class="text-sm font-medium text-lab-ink">Biaya Akses</span>
-          <span class="text-xs font-mono text-lab-muted">100% Gratis</span>
-        </div>
-        <div class="py-4 flex items-center justify-between gap-4">
-          <span class="text-sm font-medium text-lab-ink">Iklan &amp; Pelacak</span>
-          <span class="text-xs font-mono text-lab-muted">Tidak Ada</span>
-        </div>
-        <div class="py-4 flex items-center justify-between gap-4">
-          <span class="text-sm font-medium text-lab-ink">Mode Offline</span>
-          <span class="text-xs font-mono text-lab-muted">Didukung</span>
-        </div>
-        <div class="py-4 flex items-center justify-between gap-4">
-          <span class="text-sm font-medium text-lab-ink">Cakupan Jenjang</span>
-          <span class="text-xs font-mono text-lab-muted">SD &ndash; SMK</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- TENTANG PEMBUAT (PERSONAL BRANDING TENANG) -->
-<section class="w-full px-6 sm:px-10 lg:px-16 pt-12 pb-6">
-  <div class="border-t border-lab-line pt-12 grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
-    <p class="md:col-span-3 text-[11px] font-mono uppercase tracking-[0.2em] text-lab-muted">
-      Tentang Pembuat
+    <p class="text-sm text-arno-muted leading-relaxed max-w-xl">
+      {{ config.extra.bio | default(value="Guru TKJ & pengoprek lab. Catatan ngajar, eksperimen ringan, dan alat kecil di rak labkit.") }}
     </p>
-    <div class="md:col-span-9 max-w-2xl">
-      <p class="text-lg sm:text-xl text-lab-ink leading-relaxed font-medium">
-        Dibangun oleh seorang guru TKJ dan praktisi lab yang percaya alat ajar berkualitas seharusnya sederhana, bebas gangguan, dan mudah diakses oleh setiap sekolah.
-      </p>
-      <p class="text-sm text-lab-muted mt-4 leading-relaxed">
-        Seluruh perangkat di sini dapat dipakai secara gratis. Dukungan sukarela hanya dihadirkan di akhir halaman alat saat benar-benar bermanfaat di kelas Anda.
-      </p>
+    <div class="flex flex-wrap items-center gap-3 pt-1 text-xs font-medium">
+      {% if config.extra.youtube_channel %}
+      <a href="{{ config.extra.youtube_channel }}" target="_blank" rel="noopener noreferrer"
+         class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-arno-line text-arno-ink hover:border-arno-terra hover:text-arno-terra transition-colors">
+        YouTube @arnoloka
+      </a>
+      {% endif %}
+      <a href="{{ get_url(path='@/labkit/_index.md') }}"
+         class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-arno-forest text-white hover:bg-arno-forest-dark transition-colors">
+        Lihat Rak labkit &rarr;
+      </a>
     </div>
   </div>
+</section>
+
+<!-- Feed Utas / Catatan -->
+<section class="divide-y divide-arno-line">
+  {% set utas_section = get_section(path="utas/_index.md", metadata_only=false) %}
+  {% if utas_section and utas_section.pages | length > 0 %}
+    {% for post in utas_section.pages %}
+    <article class="px-5 sm:px-6 py-5 flex items-start gap-3.5 hover:bg-arno-bg/60 transition-colors">
+      <div class="w-9 h-9 rounded-full bg-arno-forest text-arno-sun flex items-center justify-center text-sm font-mono font-bold shrink-0">a</div>
+      <div class="min-w-0 flex-1 space-y-2.5">
+        <div class="flex flex-wrap items-center gap-1.5 text-sm">
+          <span class="font-semibold text-arno-ink">{{ config.extra.brand_name | default(value="arnoloka") }}</span>
+          {% if post.extra.topik %}
+          <span class="text-arno-muted">&rsaquo; {{ post.extra.topik }}</span>
+          {% endif %}
+          <span class="text-arno-muted text-xs font-mono">&middot; {{ post.date }}</span>
+        </div>
+        <a href="{{ post.permalink }}" class="block space-y-1">
+          <h2 class="text-[15px] font-semibold text-arno-ink">{{ post.title }}</h2>
+          {% if post.description %}
+          <p class="text-sm text-arno-ink/90 leading-relaxed">{{ post.description }}</p>
+          {% endif %}
+        </a>
+        {% if post.extra.url_lampiran %}
+        <a href="{{ post.extra.url_lampiran }}" class="block rounded-xl border border-arno-line bg-arno-bg px-4 py-3 hover:border-arno-terra transition-colors">
+          <p class="text-[11px] font-mono uppercase tracking-wider text-arno-terra">{{ post.extra.label_lampiran | default(value="Lampiran") }}</p>
+          <p class="text-sm font-semibold text-arno-ink">{{ post.extra.judul_lampiran | default(value="Buka tautan") }}</p>
+        </a>
+        {% endif %}
+      </div>
+    </article>
+    {% endfor %}
+  {% else %}
+    <!-- Utas pembuka sementara sebelum folder site/content/utas/ diisi di Tahap 3 -->
+    <article class="px-5 sm:px-6 py-6 flex items-start gap-3.5">
+      <div class="flex flex-col items-center shrink-0">
+        <div class="w-9 h-9 rounded-full bg-arno-forest text-arno-sun flex items-center justify-center text-sm font-mono font-bold">a</div>
+        <div class="w-0.5 flex-1 bg-arno-line my-2 min-h-[28px]"></div>
+        <div class="w-5 h-5 rounded-full bg-arno-terra text-white flex items-center justify-center text-[10px] font-mono font-bold">a</div>
+      </div>
+      <div class="min-w-0 flex-1 space-y-4">
+        <div class="space-y-2">
+          <div class="flex flex-wrap items-center gap-1.5 text-sm">
+            <span class="font-semibold text-arno-ink">{{ config.extra.brand_name | default(value="arnoloka") }}</span>
+            <span class="text-arno-muted">&rsaquo; Catatan</span>
+            <span class="text-arno-muted text-xs font-mono">&middot; 29 Des 2026</span>
+          </div>
+          <p class="text-[15px] text-arno-ink leading-relaxed">
+            Selamat datang di ruang kecil <strong>arnoloka</strong>. Mulai sekarang, catatan ngajar, potongan eksperimen, dan bahasan topik ringan bakal ditumpuk di sini pelan-pelan ala utas.
+          </p>
+          <a href="{{ get_url(path='@/simulator/visual-subnetting-ipv4.md') }}" class="block rounded-xl border border-arno-line bg-arno-bg px-4 py-3 hover:border-arno-terra transition-colors">
+            <p class="text-[11px] font-mono uppercase tracking-wider text-arno-terra">Rak labkit &middot; Simulator</p>
+            <p class="text-sm font-semibold text-arno-ink">Visual Subnetting IPv4</p>
+            <p class="text-xs text-arno-muted mt-0.5">Bantu jelasin blok IP &amp; biner 32-bit langsung di proyektor kelas.</p>
+          </a>
+        </div>
+
+        <p class="text-sm text-arno-muted leading-relaxed pt-1">
+          Semua alat, prompt guru, dan file praktik yang sudah dibuat tetap rapi di dalam rak <a href="{{ get_url(path='@/labkit/_index.md') }}" class="font-semibold text-arno-forest underline">labkit</a>.
+        </p>
+      </div>
+    </article>
+  {% endif %}
 </section>
 {% endblock content %}

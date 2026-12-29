@@ -32,3 +32,11 @@ Dokumen ini mencatat setiap tonggak selesai, hasil audit, dan langkah berikutnya
   - /guru/pembuat-lkpd-rubrik-pbl/
   - /file-lab/starter-kit-linux-mikrotik-ram-4gb/
 - [ ] **TERTUNDA:** Pembuatan 5 file Cisco Packet Tracer (.pkt) asli untuk `/file-lab/lab-troubleshooting-jaringan-dasar/`, perhitungan SHA-256 (`SHA256SUMS.txt`), dan unggah ke GitHub Releases (tag `v1.0.0-lab-pkt`).
+
+## Arah Ulang arnoloka (Tahap 1)
+- [x] Rebranding Tahap 1: identitas arnoloka + rak labkit, palet #A2582A / #1C4E29 / #FBE112, dan docs/10-arnoloka-threads-redesign.md.
+## Arah Ulang arnoloka (Tahap 2 & 3)
+- [x] Tahap 2: Rombak kerangka 3-kolom ala Threads (`base.html`, `index.html`, `section.html`), rel ikon responsif, navigasi bawah HP, dan halaman rak `/labkit/`.
+- [x] Tahap 3: Sistem utas bersambung (`site/content/utas/`, template `utas_page.html` dengan pemisah `<!-- lanjut -->`), utas perdana, pencarian cepat klien & bookmark lokal `localStorage` di `labkit-ui.js`.
+- [x] Composer lokal: `tools/composer.html` (di luar `site/`, tidak ikut ter-publish) untuk menulis utas ala modal *New thread* dan ekspor file `.md`.
+- [x] Verifikasi lokal: `zola check` & `zola build` lolos bersih (12 pages, 0 orphan, 5 sections) dan tampilan terverifikasi di `http://127.0.0.1:1111`.

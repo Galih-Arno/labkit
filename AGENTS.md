@@ -128,3 +128,7 @@ Rujukan lengkap ada di `docs/07-security-hardening.md`. Aturan singkat yang waji
 6. **Donation & QRIS Safety:** Simpan tautan donasi/QRIS hanya di `site/config.toml` (tanpa embed JS/iframe pihak ketiga), wajib `rel="noopener noreferrer"`, dan tinjau ketat setiap perubahan pada file donasi/QRIS.
 7. **Anti-Scraping & Watermarking:** Sertakan atribusi halus/watermark resmi `labkit` pada file cetak & hasil ekspor, serta jaga `robots.txt` agar ramah SEO namun membatasi scraper agresif.
 8. **Shared-PC Privacy & Script Safety:** Skrip `.sh`/`.rsc` wajib aman untuk VM/lab, dan simulator yang memakai `localStorage` wajib menyediakan tombol Reset Data untuk PC lab sekolah.
+## 9. Rebranding & Arah Produk Aktif (arnoloka)
+- Identitas utama diperbarui menjadi **arnoloka** (official mini ala Threads); **labkit** berfungsi sebagai rak alat di dalamnya.
+- Palet warna aktif mengacu pada `docs/10-arnoloka-threads-redesign.md`: latar `#FAF9F7`, permukaan `#FFFFFF`, teks `#181715`, primer `#A2582A`, sekunder `#1C4E29`, aksen `#FBE112` (teks gelap di atas kuning).
+- Gunakan gaya tulis personal & tenang tanpa bahasa promosi berlebihan; utas bersambung dikelola di `site/content/utas/` dan disusun lokal melalui `tools/composer.html` (tidak dipublikasikan).

@@ -1,11 +1,11 @@
 {
-  "name": "labkit - Ekosistem Edukasi Terbuka",
-  "short_name": "labkit",
-  "description": "Simulasi Lab Virtual, Otomatisasi Kerja Guru, dan Gudang File Praktik.",
+  "name": "arnoloka - Catatan & Rak labkit",
+  "short_name": "arnoloka",
+  "description": "Catatan personal arnoloka seputar jaringan, mengajar TKJ, dan rak alat labkit.",
   "start_url": "/labkit/",
   "display": "standalone",
-  "background_color": "#F8FAFC",
-  "theme_color": "#1D4ED8",
+  "background_color": "#FAF9F7",
+  "theme_color": "#1C4E29",
   "lang": "id",
   "scope": "/labkit/"
 }

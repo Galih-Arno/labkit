@@ -1,27 +1,39 @@
 @import "tailwindcss";
 
 @theme {
-  --color-lab-bg: #F6F6F3;
+  /* Kanvas bersih hangat ala Threads */
+  --color-arno-bg: #FAF9F7;
+  --color-arno-surface: #FFFFFF;
+  --color-arno-subtle: #F3F1ED;
+  --color-arno-line: #E6E2DC;
+  --color-arno-ink: #181715;
+  --color-arno-muted: #66615A;
+
+  /* Identitas warna arnoloka */
+  --color-arno-terra: #A2582A;
+  --color-arno-terra-dark: #86461F;
+  --color-arno-forest: #1C4E29;
+  --color-arno-forest-dark: #153B1F;
+  --color-arno-sun: #FBE112;
+
+  /* Alias kompatibilitas rak labkit (anti efek domino) */
+  --color-lab-bg: #FAF9F7;
   --color-lab-surface: #FFFFFF;
-  --color-lab-ink: #161614;
-  --color-lab-muted: #66665F;
-  --color-lab-line: #DFDFDA;
-  --color-lab-accent: #234237;
+  --color-lab-line: #E6E2DC;
+  --color-lab-border: #E6E2DC;
+  --color-lab-ink: #181715;
+  --color-lab-text: #181715;
+  --color-lab-muted: #66615A;
+  --color-lab-accent: #1C4E29;
+  --color-lab-primary: #A2582A;
+  --color-lab-primary-hover: #86461F;
+
   --font-sans: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 body {
-  background-color: var(--color-lab-bg);
-  color: var(--color-lab-ink);
+  background-color: var(--color-arno-bg);
+  color: var(--color-arno-ink);
   font-family: var(--font-sans);
-}
-
-.editorial-row {
-  transition: background-color 0.2s ease, padding-left 0.2s ease;
-}
-
-.editorial-row:hover {
-  background-color: #EFEFEA;
-  padding-left: 1rem;
 }

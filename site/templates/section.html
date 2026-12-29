@@ -1,24 +1,22 @@
 {% extends "base.html" %}
 {% block title %}{{ section.title }} | {{ config.title }}{% endblock title %}
 {% block content %}
-<div class="w-full px-6 sm:px-10 lg:px-14 py-12">
-  <section class="w-full mb-10 max-w-3xl">
-    <p class="text-xs font-semibold uppercase tracking-wider text-lab-accent mb-2">{{ section.extra.zona | default(value="LABKIT") }}</p>
-    <h1 class="text-3xl sm:text-4xl font-bold text-lab-text mb-3">{{ section.title }}</h1>
-    <p class="text-lab-muted text-base sm:text-lg leading-relaxed">{{ section.description }}</p>
-  </section>
+<header class="px-5 sm:px-6 py-6 border-b border-arno-line">
+  <p class="text-[11px] font-mono uppercase tracking-wider text-arno-terra mb-1">Rak {{ config.extra.shelf_name | default(value="labkit") }}</p>
+  <h1 class="text-2xl font-bold tracking-tight text-arno-ink mb-1.5">{{ section.title }}</h1>
+  <p class="text-sm text-arno-muted leading-relaxed max-w-2xl">{{ section.description }}</p>
+</header>
 
-  <section class="w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-    {% for page in section.pages %}
-    <a href="{{ page.permalink }}" class="block bg-lab-surface border border-lab-border rounded-2xl p-6 hover:border-lab-primary transition-colors">
-      <h2 class="text-lg font-bold text-lab-text mb-2">{{ page.title }}</h2>
-      <p class="text-sm text-lab-muted">{{ page.description }}</p>
-    </a>
-    {% else %}
-    <div class="md:col-span-2 lg:col-span-3 bg-lab-surface border border-dashed border-lab-border rounded-2xl p-10 text-center">
-      <p class="text-sm text-lab-muted">Aset untuk bagian ini sedang disiapkan dan segera hadir.</p>
-    </div>
-    {% endfor %}
-  </section>
-</div>
+<section class="divide-y divide-arno-line">
+  {% for page in section.pages %}
+  <a href="{{ page.permalink }}" class="block px-5 sm:px-6 py-5 hover:bg-arno-bg/70 transition-colors">
+    <h2 class="text-base font-semibold text-arno-ink mb-1">{{ page.title }}</h2>
+    <p class="text-sm text-arno-muted leading-relaxed">{{ page.description }}</p>
+  </a>
+  {% else %}
+  <div class="px-5 sm:px-6 py-10 text-center">
+    <p class="text-sm text-arno-muted">Belum ada item di rak ini.</p>
+  </div>
+  {% endfor %}
+</section>
 {% endblock content %}
