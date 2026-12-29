@@ -272,4 +272,33 @@
       }
     });
   }
+var csvBtn = document.getElementById("bnr-export-csv");
+  if (csvBtn) {
+    csvBtn.addEventListener("click", function () {
+      var rowsEls = document.querySelectorAll("#bnr-rem-body tr");
+      if (!rowsEls.length) {
+        if (msgEl) msgEl.textContent = "Tidak ada daftar remedial untuk diekspor (proses data dulu).";
+        return;
+      }
+      var csvLines = ["No,Nama/Absen,Nilai,Kurang"];
+      rowsEls.forEach(function (tr) {
+        var cols = tr.querySelectorAll("td");
+        var vals = Array.prototype.map.call(cols, function (td) {
+          var t = (td.textContent || "").replace(/"/g, '""');
+          return '"' + t + '"';
+        });
+        csvLines.push(vals.join(","));
+      });
+      var blob = new Blob([csvLines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = "daftar-remedial-arnoloka.csv";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      if (msgEl) msgEl.textContent = "File daftar-remedial-arnoloka.csv berhasil diunduh.";
+    });
+  }
 })();

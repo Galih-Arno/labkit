@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}{{ page.title }} | {{ config.extra.brand_name }}{% endblock title %}
+{% block content %}
+<article class="w-full px-5 sm:px-8 py-8 sm:py-10 space-y-6">
+  <header class="border-b border-arno-line pb-6 space-y-2">
+    <div class="flex flex-wrap items-center gap-2 text-[11px] font-mono uppercase tracking-wider text-arno-muted">
+      <span class="px-2 py-0.5 rounded-full bg-arno-sun/70 text-arno-ink font-semibold">File Lab</span>
+      <span>&middot;</span>
+      <span>1 File HTML Offline &middot; Flashdisk TV PID</span>
+    </div>
+    <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-arno-ink leading-tight">
+      {{ page.title }}
+    </h1>
+    <p class="text-sm text-arno-muted leading-relaxed max-w-2xl">
+      {{ page.description }}
+    </p>
+  </header>
+
+  <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <div class="rounded-2xl border border-arno-line bg-arno-bg/50 p-5 space-y-4">
+      <div class="space-y-1.5">
+        <label for="tvt-title" class="text-xs font-mono uppercase tracking-wider text-arno-muted">Judul Kuis / Materi</label>
+        <input id="tvt-title" type="text" placeholder="Contoh: Kuis Cepat Jaringan Dasar"
+          class="w-full min-h-[44px] rounded-xl border border-arno-line bg-arno-surface px-3.5 text-sm text-arno-ink focus:outline-none focus:border-arno-forest">
+      </div>
+
+      <div class="space-y-1.5">
+        <label for="tvt-items" class="text-xs font-mono uppercase tracking-wider text-arno-muted">Daftar Kartu (Pertanyaan | Jawaban)</label>
+        <textarea id="tvt-items" rows="8" placeholder="Satu baris satu kartu, pisahkan dengan tanda |&#10;Contoh:&#10;Apa fungsi DHCP? | Membagikan alamat IP otomatis"
+          class="w-full rounded-xl border border-arno-line bg-arno-surface p-3.5 text-sm text-arno-ink focus:outline-none focus:border-arno-forest"></textarea>
+      </div>
+
+      <div class="flex flex-wrap gap-2">
+        <button id="tvt-download" type="button"
+          class="min-h-[44px] px-5 rounded-full bg-arno-forest text-white text-sm font-semibold hover:bg-arno-forest-dark cursor-pointer">
+          Unduh File .html Offline
+        </button>
+        <button id="tvt-sample" type="button"
+          class="min-h-[44px] px-4 rounded-full border border-arno-line bg-arno-surface text-xs font-semibold text-arno-ink hover:border-arno-terra cursor-pointer">
+          Muat Contoh
+        </button>
+      </div>
+
+      <p id="tvt-msg" class="text-xs font-mono text-arno-muted min-h-[1rem]"></p>
+    </div>
+
+    <div class="rounded-2xl border border-arno-line bg-arno-surface p-5 flex flex-col justify-between space-y-4">
+      <div class="space-y-3">
+        <div class="flex items-center justify-between text-xs font-mono text-arno-muted">
+          <span>Pratinjau Layar TV PID</span>
+          <span id="tvt-pv-counter">0 / 0</span>
+        </div>
+        <div class="rounded-xl border border-arno-line bg-arno-bg p-5 min-h-[190px] flex flex-col justify-center gap-3">
+          <p id="tvt-pv-q" class="text-lg font-bold text-arno-ink leading-snug"></p>
+          <p id="tvt-pv-a" class="hidden text-base font-semibold text-arno-forest border-t border-dashed border-arno-line pt-3"></p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="tvt-prev" type="button"
+          class="min-h-[44px] px-4 rounded-full border border-arno-line bg-arno-bg text-xs font-semibold text-arno-ink cursor-pointer">
+          &larr; Sebelumnya
+        </button>
+        <button id="tvt-next" type="button"
+          class="min-h-[44px] px-4 rounded-full border border-arno-line bg-arno-bg text-xs font-semibold text-arno-ink cursor-pointer">
+          Berikutnya &rarr;
+        </button>
+        <button id="tvt-toggle-ans" type="button"
+          class="min-h-[44px] ml-auto px-4 rounded-full bg-arno-terra text-white text-xs font-semibold cursor-pointer">
+          Tampilkan Jawaban
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-arno-muted pt-2 border-t border-arno-line">
+    <span>{{ config.extra.brand_name }} &middot; rak {{ config.extra.shelf_name | default(value="labkit") }}</span>
+    <span>{{ page.permalink }}</span>
+  </footer>
+</article>
+
+<script src="{{ get_url(path='js/template-media-tv-pid.js') }}" defer></script>
+{% endblock content %}

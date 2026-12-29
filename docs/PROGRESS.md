@@ -55,3 +55,4 @@ Dokumen ini mencatat setiap tonggak selesai, hasil audit, dan langkah berikutnya
 - [x] Tahap 2 Langkah 1: Spec SDD & halaman `ceklis-aman-tv-pid-dan-rpp-2026` (siap cetak A4, zero JS tambahan, offline-ready).
 - [x] Tahap 2 Langkah 2: Spec SDD & halaman `mode-kelas-bersih` (timer praktik, papan skor, pengacak kelompok lokal, zero-ad, TV PID ready).
 - [x] Tahap 2 Langkah 3: Spec SDD & halaman `bedah-nilai-remedial` (paste Excel/CSV lokal, statistik KKTP, distribusi nilai, daftar remedial, tanpa kirim data keluar).
+- [x] Hapus 3 alat prompt-only lama di `/guru/`; bangun `template-media-html-tv-pid` (ekspor 1 file HTML offline flashdisk); tambah Unduh CSV Remedial di `bedah-nilai-remedial`.

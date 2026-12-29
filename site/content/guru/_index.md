@@ -1,14 +1,12 @@
 +++
 title = "Ruang Guru"
-description = "Kumpulan alat bantu praktis untuk menyiapkan Modul Ajar/RPP KKA, LKPD & rubrik PBL, merapikan dokumen hasil AI, hingga variasi soal praktik."
+description = "Utilitas praktis yang berjalan 100% lokal & offline di browser untuk mendukung kelas, TV PID, dan asesmen."
 sort_by = "weight"
 +++
 
-Gunakan alat di halaman ini secara berurutan sesuai kebutuhan mengajar:
+Semua alat di halaman ini berjalan **langsung di browser tanpa iklan, tanpa login, dan tanpa mengirim data siswa ke server mana pun**:
 
-1. **Generator RPP KKA Mode Ganda** — susun kerangka tujuan, skenario *Plugged/Unplugged*, dan asesmen.
-2. **Pembuat LKPD & Rubrik PBL** — ubah topik materi menjadi lembar kerja studi kasus dan rubrik skala 1–4.
-3. **One-Click Layout RPP Rapi** — bersihkan tanda bintang (`**`) dan pagar (`#`) hasil AI di Google Docs.
-4. **Generator Soal Anti-Contek** — buat variasi soal troubleshooting setara untuk tiap kelompok siswa.
-
-> **Catatan privasi:** saat menyalin prompt ke layanan AI publik (Gemini, ChatGPT, dsb.), **jangan pernah memasukkan data pribadi siswa** seperti nama lengkap, NISN, alamat, atau nilai asli.
+1. **Ceklis Aman TV PID & Ringkasan RPP 2026** — lembar 1 halaman siap cetak A4 untuk keamanan layar bersama & acuan 3 komponen RPP terbaru.
+2. **Mode Kelas Bersih** — timer rotasi praktik, papan skor kelompok, dan pengacak kelompok untuk proyektor / TV PID.
+3. **Bedah Nilai & Remedial Lokal** — tempel data Excel/CSV untuk statistik KKTP, distribusi nilai, daftar remedial, & ekspor CSV.
+4. **Generator Soal Anti-Contek** — paket variasi soal praktik berbobot setara per kelompok.
